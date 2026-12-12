@@ -14,7 +14,6 @@ export type Audience = "nhs" | "private";
 export type SupportKind = "contact" | "reviews" | "complaints" | "policies";
 
 const PHONE = { label: "020 8395 7985", href: "tel:02083957985" };
-const REVIEW_URL = "https://g.page/r/CaTWSQmv_wFREAE/review";
 const GOOGLE_URL = "https://www.google.com/maps/place/Interface+Specialist+Care+Ltd/@51.3627885,-0.1849086,17z/data=!3m1!4b1!4m6!3m5!1s0x487607e18892f795:0x5101ffaf0949d6a4!8m2!3d51.3627885!4d-0.1849086!16s%2Fg%2F11g6vfx7yf";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--support-accent)]";
 const TEXT_LINK = `inline-flex min-h-11 items-center font-semibold text-[var(--support-accent)] underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current ${FOCUS}`;
@@ -137,12 +136,9 @@ function ReviewsContent({ audience }: { audience: Audience }) {
   return (
     <Container className="py-10 sm:py-14 lg:py-16">
       <section aria-labelledby="google-reviews-heading">
-        <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-          <div>
-            <h2 id="google-reviews-heading" className={HEADING}>Google reviews</h2>
-            <p className="mt-3 max-w-[54ch] text-[17px] leading-[1.7] text-ink-muted">Here are some of our Google reviews. You can also leave your own.</p>
-          </div>
-          <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className={`shrink-0 ${ACTION}`}>Leave a review<span className="sr-only"> on Google (opens in a new tab)</span></a>
+        <div className="mb-9">
+          <h2 id="google-reviews-heading" className={HEADING}>Google reviews</h2>
+          <p className="mt-3 max-w-[54ch] text-[17px] leading-[1.7] text-ink-muted">Here are some of our Google reviews. You can also leave your own.</p>
         </div>
         <div className="min-w-0 overflow-hidden rounded-2xl border border-line p-4 sm:p-6">
           <GoogleReviewsWidget redesign />
