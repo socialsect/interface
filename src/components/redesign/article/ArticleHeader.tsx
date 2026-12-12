@@ -18,9 +18,13 @@ export function ArticleHeader({
   title,
   crumbs,
   currentPath,
+  description,
+  label,
 }: {
   title: string;
   crumbs: Crumb[];
+  description?: string;
+  label?: string;
   /** Canonical path of this page, used for the last breadcrumb item. */
   currentPath: string;
 }) {
@@ -60,9 +64,19 @@ export function ArticleHeader({
             })}
           </ol>
         </nav>
+        {label && (
+          <p className="mt-8 text-[14px] font-semibold text-[var(--support-accent)]">
+            {label}
+          </p>
+        )}
         <h1 className="mt-5 max-w-[22ch] text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[44px] lg:text-[52px]">
           {title}
         </h1>
+        {description && (
+          <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.7] text-ink-muted sm:text-[18px]">
+            {description}
+          </p>
+        )}
       </Container>
     </header>
   );

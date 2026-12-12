@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-export function GoogleReviewsWidget() {
+export function GoogleReviewsWidget({ redesign = false }: { redesign?: boolean }) {
   useEffect(() => {
     const scriptId = "EmbedSocialWidgetScript";
     const existing = document.getElementById(scriptId);
@@ -19,9 +19,9 @@ export function GoogleReviewsWidget() {
   return (
     <section
       aria-label="Patient Google Reviews"
-      className="w-full py-10 bg-white"
+      className={redesign ? "w-full bg-white" : "w-full py-10 bg-white"}
     >
-      <div className="w-[92%] max-w-[1360px] mx-auto">
+      <div className={redesign ? "w-full" : "w-[92%] max-w-[1360px] mx-auto"}>
         <div
           className="embedsocial-widget"
           data-ref="afb8e190cd543396a1d790f63a69a999"
