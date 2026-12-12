@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nhs-blue: #005eb8;
+  --nhs-dark-blue: #004b93;
+  --nhs-blue-glow: #00509c;
+
+  --private-burgundy: #771d39;
+  --private-dark-maroon: #550921;
+
+  --cqc-green: #027a48;
+
+  --surface-page: #ffffff;
+  --surface-pill: #eeeeee;
+  --surface-footer: #cccccc;
+
+  --text-primary: #000000;
+  --text-base: #333333;
+  --text-muted-hover: #707070;
+  --text-footer-hover: #1d1d1d;
+  --text-copyright: #818181;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-nhs-blue: var(--nhs-blue);
+  --color-nhs-dark: var(--nhs-dark-blue);
+  --color-private-burgundy: var(--private-burgundy);
+  --color-private-maroon: var(--private-dark-maroon);
+  --color-cqc-green: var(--cqc-green);
+
+  /* Redesign (-new pages) tokens */
+  --color-ink: #212b32; /* NHS text colour */
+  --color-ink-muted: #4c6272; /* NHS secondary text colour */
+  --color-surface-soft: #f3f6f9;
+  --color-line: #e2e8ef;
+  --font-sans: var(--font-montserrat), "Montserrat", sans-serif;
+  --font-poppins: var(--font-poppins), "Poppins", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  line-height: 1.5;
+}
+
+/* Redesign: long-read body copy for information pages (-new pages). */
+@layer components {
+  .rd-prose {
+    color: var(--color-ink);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  @media (min-width: 1024px) {
+    .rd-prose {
+      font-size: 18px;
+    }
+  }
+  .rd-prose > * + * {
+    margin-top: 1.1em;
+  }
+  .rd-prose h2 {
+    color: var(--color-ink);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    scroll-margin-top: 2rem;
+  }
+  .rd-prose h3 {
+    color: var(--color-ink);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    scroll-margin-top: 2rem;
+  }
+  @media (min-width: 1024px) {
+    .rd-prose h2 {
+      font-size: 30px;
+    }
+  }
+  .rd-prose h2 + *,
+  .rd-prose h3 + * {
+    margin-top: 0.6em;
+  }
+  .rd-prose strong {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .rd-prose a {
+    color: var(--article-accent, var(--color-nhs-blue));
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .rd-prose a:hover {
+    color: var(--article-accent-hover, var(--color-nhs-dark));
+  }
 }
