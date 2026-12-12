@@ -9,6 +9,7 @@ import { GoogleReviewsWidget } from "@/components/nhs/GoogleReviewsWidget";
 import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
 import { Container } from "@/components/redesign/ui";
 import { DemoEnquiryForm } from "./DemoEnquiryForm";
+import { PRIVATE_PREVIEW_LINKS } from "@/data/private-preview-navigation";
 
 export type Audience = "nhs" | "private";
 export type SupportKind = "contact" | "reviews" | "complaints" | "policies";
@@ -50,7 +51,7 @@ function Frame({ audience, kind, children }: { audience: Audience; kind: Support
     <div style={styles} className="flex min-h-screen flex-col bg-white text-ink">
       <a href="#support-content" className="sr-only z-[150] bg-white px-5 py-3 text-[16px] font-semibold focus:not-sr-only focus:absolute focus:left-5 focus:top-5">Skip to content</a>
       {isPrivate ? (
-        <PrivateHeader activeTab={activeTab} showSubBar subBarVariant={subBarVariant} subBarLinkOverrides={subBarLinkOverrides} />
+        <PrivateHeader activeTab={activeTab} showSubBar subBarVariant={subBarVariant} subBarLinkOverrides={subBarLinkOverrides} linkOverrides={PRIVATE_PREVIEW_LINKS} />
       ) : (
         <NhsHeader activeTab={activeTab} showSubBar subBarVariant={subBarVariant} subBarLinkOverrides={subBarLinkOverrides} />
       )}
@@ -60,7 +61,7 @@ function Frame({ audience, kind, children }: { audience: Audience; kind: Support
           description={page.description}
           label={isPrivate ? "Private patients" : "NHS patients"}
           currentPath={supportPath(audience, kind, false)}
-          crumbs={[{ label: "Home", href: isPrivate ? "/private/" : "/" }, { label: page.label }]}
+          crumbs={[{ label: "Home", href: isPrivate ? "/private-new/" : "/" }, { label: page.label }]}
         />
         <div className="border-b border-line bg-white">
           <Container>
@@ -75,13 +76,13 @@ function Frame({ audience, kind, children }: { audience: Audience; kind: Support
         </div>
         {children}
       </main>
-      {isPrivate ? <PrivateFooter /> : <NhsFooter />}
+      {isPrivate ? <PrivateFooter linkOverrides={PRIVATE_PREVIEW_LINKS} /> : <NhsFooter />}
     </div>
   );
 }
 
 function ClinicContact({ audience }: { audience: Audience }) {
-  const location = audience === "nhs" ? "/nhs-patients/clinic-locations-new/" : "/private/clinic-locations-interface-clinic/";
+  const location = audience === "nhs" ? "/nhs-patients/clinic-locations-new/" : "/private/clinic-locations-interface-clinic-new/";
   return (
     <aside aria-label="Clinic contact details" className="self-start rounded-2xl border border-line bg-surface-soft p-6 sm:p-8">
       <Phone aria-hidden="true" className="mb-6 size-6 text-[var(--support-accent)]" />

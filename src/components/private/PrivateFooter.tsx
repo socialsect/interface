@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PRIVATE_FOOTER_COLUMNS } from "@/data/private-navigation";
 import { PrivateQuickEnquiryForm } from "@/components/private/PrivateQuickEnquiryForm";
 
-export function PrivateFooter() {
+export function PrivateFooter({ linkOverrides }: { linkOverrides?: Readonly<Record<string, string>> }) {
   return (
     <footer className="w-full mt-auto">
       {/* Bottom NHS Switch Strip (44px, #771D39) */}
@@ -33,7 +33,7 @@ export function PrivateFooter() {
                     <li key={link.label + link.href}>
                       {link.external ? (
                         <a
-                          href={link.href}
+                          href={linkOverrides?.[link.href] ?? link.href}
                           target={
                             link.href.startsWith("http") ? "_blank" : undefined
                           }
@@ -48,7 +48,7 @@ export function PrivateFooter() {
                         </a>
                       ) : (
                         <Link
-                          href={link.href}
+                          href={linkOverrides?.[link.href] ?? link.href}
                           className="text-[14px] font-normal leading-[1.5] text-black hover:text-[#1D1D1D] hover:underline transition-colors"
                         >
                           {link.label}
@@ -67,7 +67,7 @@ export function PrivateFooter() {
         {/* Middle Brand Logo, CQC Badge & Social Icons Row */}
         <div className="w-[92%] max-w-[1360px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 py-4 border-t border-black/10">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6">
-            <Link href="/private/" aria-label="Interface Specialist Care Private Home">
+            <Link href={linkOverrides?.["/private/"] ?? "/private/"} aria-label="Interface Specialist Care Private Home">
               <img
                 src="/images/footer-logo.png"
                 alt="Interface Specialist Care"

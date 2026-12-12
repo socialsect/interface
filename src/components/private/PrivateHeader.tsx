@@ -30,6 +30,7 @@ interface PrivateHeaderProps {
   showSubBar?: boolean;
   subBarVariant?: PrivateSubBarVariant;
   subBarLinkOverrides?: Readonly<Record<string, string>>;
+  linkOverrides?: Readonly<Record<string, string>>;
 }
 
 export function PrivateHeader({
@@ -37,6 +38,7 @@ export function PrivateHeader({
   showSubBar = true,
   subBarVariant = "home",
   subBarLinkOverrides,
+  linkOverrides,
 }: PrivateHeaderProps) {
   const [hoveredMenuId, setHoveredMenuId] = useState<
     PrivateMegaMenuGroup["id"] | null
@@ -144,7 +146,7 @@ export function PrivateHeader({
         <div className="w-[95%] max-w-[1600px] mx-auto flex items-center justify-between h-[96px] lg:h-[108px]">
           {/* Site Logo */}
           <Link
-            href="/private/"
+            href={linkOverrides?.["/private/"] ?? "/private/"}
             className="shrink-0 flex items-center py-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
             aria-label="Interface Specialist Care Private Home"
           >
@@ -181,7 +183,7 @@ export function PrivateHeader({
               <ul className="flex items-end h-full gap-1">
                 <li>
                   <Link
-                    href="/private/"
+                    href={linkOverrides?.["/private/"] ?? "/private/"}
                     onClick={closeAllMenus}
                     onMouseEnter={() => setHoveredMenuId(null)}
                     className={`h-[74px] px-[18px] flex items-center text-[18px] font-medium text-white rounded-t-[10px] transition-colors ${
@@ -276,7 +278,7 @@ export function PrivateHeader({
               {activeMegaMenu.items.map((item) => (
                 <Link
                   key={item.href + item.label}
-                  href={item.href}
+                  href={linkOverrides?.[item.href] ?? item.href}
                   onClick={closeAllMenus}
                   className="w-[23.5%] min-h-[56px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[16px] font-semibold leading-[1.2] px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                 >
@@ -299,7 +301,7 @@ export function PrivateHeader({
           {/* Overlay Top Bar */}
           <div className="w-[92%] mx-auto h-[88px] flex items-center justify-between border-b border-white/15 shrink-0">
             <Link
-              href="/private/"
+              href={linkOverrides?.["/private/"] ?? "/private/"}
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Interface Specialist Care Private Home"
               className="flex items-center"
@@ -331,7 +333,7 @@ export function PrivateHeader({
             <ul className="divide-y divide-white/15">
               <li>
                 <Link
-                  href="/private/"
+                  href={linkOverrides?.["/private/"] ?? "/private/"}
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-between py-4 text-[20px] sm:text-[22px] font-semibold text-white hover:text-white/80 transition-colors"
                 >
@@ -365,7 +367,7 @@ export function PrivateHeader({
                     {PRIVATE_SERVICES_SUBBAR_LINKS.map((item) => (
                       <li key={item.href}>
                         <Link
-                          href={item.href}
+                          href={linkOverrides?.[item.href] ?? item.href}
                           onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center justify-between py-2.5 text-[16px] sm:text-[17px] font-normal text-white/85 hover:text-white transition-colors"
                         >
@@ -403,7 +405,7 @@ export function PrivateHeader({
                         {group.items.map((item) => (
                           <li key={item.href + item.label}>
                             <Link
-                              href={item.href}
+                              href={linkOverrides?.[item.href] ?? item.href}
                               onClick={() => setMobileMenuOpen(false)}
                               className="flex items-center justify-between py-2.5 text-[16px] sm:text-[17px] font-normal text-white/85 hover:text-white transition-colors"
                             >
@@ -420,7 +422,7 @@ export function PrivateHeader({
 
               <li>
                 <Link
-                  href="/private/policies/"
+                  href={linkOverrides?.["/private/policies/"] ?? "/private/policies/"}
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-between py-4 text-[20px] sm:text-[22px] font-semibold text-white hover:text-white/80 transition-colors"
                 >
@@ -463,7 +465,7 @@ export function PrivateHeader({
                 {PRIVATE_POLICY_SUBBAR_ROW_1.map((item) => (
                   <Link
                     key={item.href}
-                    href={subBarLinkOverrides?.[item.href] ?? item.href}
+                    href={subBarLinkOverrides?.[item.href] ?? linkOverrides?.[item.href] ?? item.href}
                     className="w-full min-h-[48px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[15px] lg:text-[16px] font-semibold leading-[1.2] px-[20px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                   >
                     {item.label}
@@ -474,7 +476,7 @@ export function PrivateHeader({
                 {PRIVATE_POLICY_SUBBAR_ROW_2.map((item) => (
                   <Link
                     key={item.href}
-                    href={subBarLinkOverrides?.[item.href] ?? item.href}
+                    href={subBarLinkOverrides?.[item.href] ?? linkOverrides?.[item.href] ?? item.href}
                     className="w-full min-h-[48px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[15px] lg:text-[16px] font-semibold leading-[1.2] px-[20px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                   >
                     {item.label}
@@ -493,7 +495,7 @@ export function PrivateHeader({
               {subBarLinks.map((item) => (
                 <Link
                   key={item.href + item.label}
-                  href={subBarLinkOverrides?.[item.href] ?? item.href}
+                  href={subBarLinkOverrides?.[item.href] ?? linkOverrides?.[item.href] ?? item.href}
                   className="w-full lg:w-[23.5%] min-h-[56px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[14.5px] lg:text-[16px] font-semibold leading-[1.2] px-[16px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                 >
                   {item.label}
@@ -556,7 +558,7 @@ export function PrivateHeader({
                     {filteredPages.map((page) => (
                       <li key={page.href}>
                         <Link
-                          href={page.href}
+                          href={linkOverrides?.[page.href] ?? page.href}
                           onClick={() => setSearchOpen(false)}
                           className="flex items-center justify-between py-2.5 px-2 hover:bg-[#EEEEEE] rounded transition-colors"
                         >

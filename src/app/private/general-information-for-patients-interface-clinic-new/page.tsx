@@ -1,3 +1,4 @@
+import { PRIVATE_PREVIEW_LINKS } from "@/data/private-preview-navigation";
 import { PrivateHeader } from "@/components/private/PrivateHeader";
 import { PrivateFooter } from "@/components/private/PrivateFooter";
 import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
@@ -41,14 +42,14 @@ const TOC_ITEMS: ArticleTocItem[] = [
 export default function GeneralInformationForPrivatePatientsNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <PrivateHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" />
+      <PrivateHeader linkOverrides={PRIVATE_PREVIEW_LINKS} activeTab="Patient Info" showSubBar subBarVariant="patient-info" />
 
       <main className="flex-1">
         <ArticleHeader
           title="General Information for Private Patients"
           currentPath="/private/general-information-for-patients-interface-clinic/"
           crumbs={[
-            { label: "Home", href: "/private/" },
+            { label: "Home", href: "/private-new/" },
             { label: "General Information for Patients" },
           ]}
         />
@@ -142,7 +143,7 @@ export default function GeneralInformationForPrivatePatientsNewPage() {
         </ArticleLayout>
       </main>
 
-      <PrivateFooter />
+      <PrivateFooter linkOverrides={PRIVATE_PREVIEW_LINKS} />
     </div>
   );
 }

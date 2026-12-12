@@ -1,3 +1,4 @@
+import { PRIVATE_PREVIEW_LINKS } from "@/data/private-preview-navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { PrivateHeader } from "@/components/private/PrivateHeader";
@@ -111,13 +112,13 @@ export default function InterfaceIronClinicNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
       <JsonLdScript data={IRON_CLINIC_JSON_LD} />
-      <PrivateHeader activeTab="None" showSubBar subBarVariant="services" />
+      <PrivateHeader linkOverrides={PRIVATE_PREVIEW_LINKS} activeTab="None" showSubBar subBarVariant="services" />
       <main className="flex-1">
         <ArticleHeader
           title="Interface Iron Clinic"
           currentPath="/private/interface-iron-clinic-consultations-infusions-and-care/"
           crumbs={[
-            { label: "Home", href: "/private/" },
+            { label: "Home", href: "/private-new/" },
             { label: "Interface Iron Clinic" },
           ]}
         />
@@ -128,7 +129,7 @@ export default function InterfaceIronClinicNewPage() {
               iron deficiency. Services include consultations, blood tests,
               and iron infusions.
             </p>
-            <p><Link href="/private/contact-us/">Make an Enquiry</Link></p>
+            <p><Link href="/private/contact-us-new/">Make an Enquiry</Link></p>
             <p><a href="#iron-services">Scroll to Services</a></p>
           </Section>
           <Section id="why-do-you-need-iron">
@@ -286,7 +287,7 @@ export default function InterfaceIronClinicNewPage() {
             <p>
               The Interface Iron Clinic offers blood tests, please{" "}
               <Link
-                href="/private/contact-us/"
+                href="/private/contact-us-new/"
                 className="text-[#771D39] font-semibold underline hover:text-[#550921]"
               >
                 contact the clinic
@@ -388,7 +389,7 @@ export default function InterfaceIronClinicNewPage() {
           </Section>
           <Section id="iron-services">
             <h2>Iron Services</h2>
-            <p>Please <Link href="/private/contact-us/">contact us</Link> to make a booking.</p>
+            <p>Please <Link href="/private/contact-us-new/">contact us</Link> to make a booking.</p>
             <div className="mt-8 divide-y divide-line border-y border-line">
               {IRON_SERVICES.map((service) => (
                 <div key={service.title} className="space-y-4 py-7 first:pt-0 last:pb-0">
@@ -402,7 +403,7 @@ export default function InterfaceIronClinicNewPage() {
             </div>
             <div className="pt-6">
               <Link
-                href="/private/contact-us/"
+                href="/private/contact-us-new/"
                 className="inline-flex min-h-12 items-center justify-center rounded-full bg-private-burgundy px-6 py-3 text-[16px] font-semibold text-white! no-underline! transition-colors hover:bg-private-maroon focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-private-burgundy"
               >
                 Make Enquiry
@@ -411,7 +412,7 @@ export default function InterfaceIronClinicNewPage() {
           </Section>
         </ArticleLayout>
       </main>
-      <PrivateFooter />
+      <PrivateFooter linkOverrides={PRIVATE_PREVIEW_LINKS} />
     </div>
   );
 }
