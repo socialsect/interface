@@ -2,12 +2,12 @@ import { HOME_FACTS } from "@/data/home-content";
 import { Container } from "@/components/redesign/ui";
 
 /** At-a-glance band: three facts taken directly from the homepage copy. */
-export function HomeFacts() {
+export function HomeFacts({ facts = HOME_FACTS }: { facts?: { value: string; caption: string }[] } = {}) {
   return (
     <section aria-label="Clinic at a glance" className="border-b border-line bg-white">
       <Container>
         <dl className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {HOME_FACTS.map((fact) => (
+          {facts.map((fact) => (
             <div
               key={fact.value}
               className="flex flex-col gap-2 py-8 sm:px-8 sm:py-10 sm:first:pl-0 sm:last:pr-0"

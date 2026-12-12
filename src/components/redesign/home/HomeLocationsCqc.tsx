@@ -2,14 +2,14 @@ import { Check, MapPin } from "lucide-react";
 import { HOME_CQC, HOME_LOCATIONS } from "@/data/home-content";
 import { ButtonLink, Container, IconTile } from "@/components/redesign/ui";
 
-export function HomeLocationsCqc() {
+export function HomeLocationsCqc({ locations = HOME_LOCATIONS }: { locations?: typeof HOME_LOCATIONS } = {}) {
   return (
     <section className="bg-surface-soft py-16 sm:py-20 lg:py-28">
       <Container className="grid gap-6 lg:grid-cols-2 lg:gap-8">
         {/* Clinic locations */}
         <article
           aria-labelledby="home-locations"
-          className="flex flex-col rounded-[20px] border border-line bg-white p-6 sm:p-10"
+          className="flex min-w-0 flex-col rounded-[20px] border border-line bg-white p-6 sm:p-10"
         >
           <IconTile>
             <MapPin className="size-6" strokeWidth={1.75} />
@@ -18,14 +18,14 @@ export function HomeLocationsCqc() {
             id="home-locations"
             className="mt-6 text-[28px] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[34px]"
           >
-            {HOME_LOCATIONS.heading}
+            {locations.heading}
           </h2>
           <p className="mt-4 text-[17px] leading-[1.7] text-ink">
-            {HOME_LOCATIONS.body}
+            {locations.body}
           </p>
           <div className="mt-8 lg:mt-auto lg:pt-10">
-            <ButtonLink href={HOME_LOCATIONS.cta.href}>
-              {HOME_LOCATIONS.cta.label}
+            <ButtonLink href={locations.cta.href} className="w-full whitespace-normal text-center sm:w-auto">
+              {locations.cta.label}
             </ButtonLink>
           </div>
         </article>
@@ -33,7 +33,7 @@ export function HomeLocationsCqc() {
         {/* CQC rating */}
         <article
           aria-labelledby="home-cqc"
-          className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-white"
+          className="flex min-w-0 flex-col overflow-hidden rounded-[20px] border border-line bg-white"
         >
           <div className="flex flex-col gap-5 bg-cqc-green p-6 text-white sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:p-10">
             <div>
@@ -52,7 +52,7 @@ export function HomeLocationsCqc() {
             </p>
           </div>
 
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-4 p-6 sm:grid-cols-3 sm:p-10">
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-4 p-6 min-[380px]:grid-cols-2 sm:grid-cols-3 sm:p-10">
             {HOME_CQC.categories.map((category) => (
               <li
                 key={category}

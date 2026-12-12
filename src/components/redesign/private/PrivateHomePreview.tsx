@@ -1,94 +1,119 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
-import { Container } from "@/components/redesign/ui";
+import type { CSSProperties } from "react";
+import { ArrowRight, Stethoscope } from "lucide-react";
+import { ButtonLink, Container, Eyebrow, IconTile } from "@/components/redesign/ui";
 import { GoogleReviewsWidget } from "@/components/nhs/GoogleReviewsWidget";
+import { HomeHero } from "@/components/redesign/home/HomeHero";
+import { HomeFacts } from "@/components/redesign/home/HomeFacts";
+import { HomeLocationsCqc } from "@/components/redesign/home/HomeLocationsCqc";
+import { HomeStaff } from "@/components/redesign/home/HomeStaff";
+import { HOME_STAFF } from "@/data/home-content";
 import { PRIVATE_HOME, PRIVATE_STAFF_LEFT, PRIVATE_STAFF_RIGHT } from "@/data/private-preview-content";
-import { PrivatePreviewFrame, PrivatePhoto, PrivateContactBand, PRIVATE_BODY, PRIVATE_BUTTON, PRIVATE_FOCUS, PRIVATE_HEADING, PRIVATE_LINK } from "./PrivatePreviewFrame";
+import { PrivatePreviewFrame, PRIVATE_FOCUS } from "./PrivatePreviewFrame";
+
+// Use the approved homepage components and their exact layout tokens. Only the
+// accent and private content change; the NHS homepage keeps its defaults.
+const PRIVATE_THEME = {
+  "--nhs-blue": "var(--private-burgundy)",
+  "--nhs-dark-blue": "var(--private-dark-maroon)",
+} as CSSProperties;
 
 const HIGHLIGHTS = [
   { title: "Minor surgery and treatments", image: "/images/private/minor-surgery-feature.jpg", text: PRIVATE_HOME.minorSurgery, href: "/private/minor-surgery-and-treatments-interface-clinic-new/", link: "View treatments" },
-  { title: "Skin cancer assessments and mole checks", image: "/images/private/skin-assessment-feature.jpg", text: PRIVATE_HOME.skinChecks, href: "/private/skin-assessment-and-mole-checks-interface-clinic-new/", link: "Read about skin assessments" },
+  { title: "Skin assessments and mole checks", image: "/images/private/skin-assessment-feature.jpg", text: PRIVATE_HOME.skinChecks, href: "/private/skin-assessment-and-mole-checks-interface-clinic-new/", link: "Explore skin assessments" },
   { title: "General patient information", image: "/images/private/general-info-feature.jpg", text: PRIVATE_HOME.generalInformation, href: "/private/general-information-for-patients-interface-clinic-new/", link: "Read patient information" },
 ];
+
+const STAFF = {
+  heading: "Our Staff",
+  paragraphs: PRIVATE_HOME.staff.split(/(?<=conditions\.) /),
+  teamLink: { label: "Our Team", href: "/private/our-team-interface-clinic-new/" },
+  members: [...PRIVATE_STAFF_LEFT, ...PRIVATE_STAFF_RIGHT].map((member) => ({
+    ...member,
+    image: HOME_STAFF.members.find((person) => person.name === member.name)?.image,
+  })),
+};
 
 export function PrivateHomePreview() {
   return (
     <PrivatePreviewFrame path="/private/" activeTab="Home" subBarVariant="home">
-      <section aria-labelledby="private-home-title" className="border-b border-line bg-surface-soft">
-        <Container className="grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-2 lg:gap-14 lg:py-16">
-          <div>
-            <p className="text-[14px] font-semibold text-private-burgundy">Interface Specialist Care · Private patients</p>
-            <h1 id="private-home-title" className="mt-5 max-w-[17ch] text-[38px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[48px] lg:text-[56px]">Private dermatology and minor surgery</h1>
-            <p className={`mt-6 max-w-[54ch] ${PRIVATE_BODY}`}>{PRIVATE_HOME.intro}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-              <Link href="/private/contact-us-new/" className={PRIVATE_BUTTON}>Make an enquiry</Link>
-              <Link href="/private/private-patient-information-new/" className={`justify-center sm:justify-start ${PRIVATE_LINK}`}>Private patient information</Link>
-            </div>
-            <div className="mt-8 flex items-center gap-5 border-t border-line pt-6">
-              <a href="https://www.cqc.org.uk/" target="_blank" rel="noopener noreferrer" className={`block ${PRIVATE_FOCUS}`}><Image src="/images/regulated-by-cqc.svg" alt="Regulated by Care Quality Commission" width={140} height={66} className="h-auto w-[126px]" /></a>
-              <a href="https://www.cqc.org.uk/location/1-12611257514/inspection-summary" target="_blank" rel="noopener noreferrer" className={`block ${PRIVATE_FOCUS}`}><Image src="/images/good-rating-cqc.svg" alt="CQC Inspected and Rated Good" width={95} height={66} className="h-auto w-[95px]" /></a>
-            </div>
-          </div>
-          <PrivatePhoto src="/images/private/private-hero.jpeg" alt="Private care at Interface Clinic" className="aspect-[4/3] lg:aspect-[6/5]" eager />
-        </Container>
-      </section>
+      <div style={PRIVATE_THEME}>
+        <HomeHero
+          intro={{ company: "Private dermatology & minor surgery", title: "Clinic Overview", lede: PRIVATE_HOME.overview }}
+          primaryLink={{ href: "/private/contact-us-new/", label: "Make an Enquiry" }}
+        />
+        <HomeFacts facts={[
+          { value: "Since 2010", caption: "Delivering medical services to both NHS and private patients." },
+          { value: "Sutton", caption: "Private appointments at The Interface Clinic." },
+          { value: "Good", caption: "CQC rating across all five assessment categories." },
+        ]} />
 
-      <Container className="py-12 sm:py-16 lg:py-20">
-        <div className="mb-10 sm:mb-12">
-          <h2 className={PRIVATE_HEADING}>Clinic overview</h2>
-          <p className={`mt-4 ${PRIVATE_BODY}`}>{PRIVATE_HOME.overview}</p>
-        </div>
-        <div className="space-y-12 sm:space-y-16">
-          {HIGHLIGHTS.map((highlight) => (
-            <section key={highlight.href} className="grid items-start gap-8 border-t border-line pt-10 lg:grid-cols-12 lg:gap-14">
-              <PrivatePhoto src={highlight.image} alt={highlight.title} className="aspect-[4/3] lg:col-span-5" />
-              <div className="lg:col-span-7">
-                <h3 className="max-w-[28ch] text-[26px] font-bold leading-[1.25] tracking-[-0.015em] sm:text-[30px]">{highlight.title}</h3>
-                <p className={`mt-5 ${PRIVATE_BODY}`}>{highlight.text}</p>
-                <Link href={highlight.href} className={`mt-5 ${PRIVATE_LINK}`}>{highlight.link}</Link>
-              </div>
-            </section>
-          ))}
-        </div>
-      </Container>
-
-      <section aria-labelledby="private-home-locations" className="border-y border-line bg-surface-soft py-12 sm:py-16">
-        <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-7">
-            <h2 id="private-home-locations" className={PRIVATE_HEADING}>Clinic locations</h2>
-            <p className={`mt-5 ${PRIVATE_BODY}`}>{PRIVATE_HOME.locations}</p>
-            <Link href="/private/clinic-locations-interface-clinic-new/" className={`mt-6 ${PRIVATE_LINK}`}>Private clinic location information</Link>
-          </div>
-          <aside aria-label="CQC rating" className="rounded-2xl border border-line bg-white p-6 sm:p-8 lg:col-span-5">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="text-[23px] font-bold">CQC rating</h2>
-              <span className="text-[30px] font-bold text-cqc-green">Good</span>
+        <section aria-labelledby="private-home-services" className="bg-white py-16 sm:py-20 lg:py-28">
+          <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <IconTile><Stethoscope className="size-6" strokeWidth={1.75} /></IconTile>
+              <h2 id="private-home-services" className="mt-6 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[36px] lg:text-[42px]">Minor Surgery and Treatments</h2>
+              <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.7] lg:text-[18px]">{PRIVATE_HOME.intro}</p>
             </div>
-            <p className="mt-3 text-[16px] leading-[1.65] text-ink-muted">{PRIVATE_HOME.cqcNote}</p>
-            <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line pt-6">{["Safe", "Effective", "Caring", "Responsive", "Well-led"].map((item) => <li key={item} className="flex items-center gap-2 text-[16px]"><Check aria-hidden="true" className="size-4 shrink-0 text-cqc-green" />{item}</li>)}</ul>
-            <a href="https://www.cqc.org.uk/location/1-12611257514/inspection-summary" target="_blank" rel="noopener noreferrer" className={`mt-5 ${PRIVATE_LINK}`}>Read inspection report<span className="sr-only"> (opens in a new tab)</span></a>
-          </aside>
-        </Container>
-      </section>
-
-      <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
-        <div className="lg:col-span-4"><PrivatePhoto src="/images/team/dr-manu-mehra.jpg" alt="Dr Manu Mehra, Lead Clinician" className="aspect-[700/747]" /></div>
-        <section aria-labelledby="private-home-staff" className="lg:col-span-8">
-          <h2 id="private-home-staff" className={PRIVATE_HEADING}>Our staff</h2>
-          <p className={`mt-5 ${PRIVATE_BODY}`}>{PRIVATE_HOME.staff}</p>
-          <ul className="mt-7 grid gap-x-8 gap-y-5 border-t border-line pt-7 sm:grid-cols-2">{[...PRIVATE_STAFF_LEFT, ...PRIVATE_STAFF_RIGHT].map((person) => <li key={person.name}><p className="text-[16px] font-bold leading-[1.4]">{person.name}</p><p className="mt-1 text-[15px] leading-[1.6] text-ink-muted">{person.role}</p></li>)}</ul>
-          <Link href="/private/our-team-interface-clinic-new/" className={`mt-6 ${PRIVATE_LINK}`}>Meet our team</Link>
+            <nav aria-label="Private patient information" className="lg:col-span-6 lg:self-end">
+              <ul className="border-t border-line">
+                {HIGHLIGHTS.map((item) => (
+                  <li key={item.href} className="border-b border-line">
+                    <Link href={item.href} className={`group flex items-center justify-between gap-6 py-6 text-[18px] font-bold leading-snug transition-colors hover:text-private-burgundy sm:text-[20px] ${PRIVATE_FOCUS}`}>
+                      <span>{item.title}</span>
+                      <span aria-hidden="true" className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-private-burgundy transition-colors group-hover:border-private-burgundy group-hover:bg-private-burgundy group-hover:text-white"><ArrowRight className="size-[18px]" strokeWidth={2.25} /></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </Container>
         </section>
-      </Container>
 
-      <section aria-labelledby="private-home-reviews" className="border-t border-line py-12 sm:py-16">
-        <Container>
-          <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4"><h2 id="private-home-reviews" className={PRIVATE_HEADING}>Patient reviews</h2><Link href="/private/reviews-new/" className={PRIVATE_LINK}>Read patient reviews</Link></div>
-          <GoogleReviewsWidget redesign />
-        </Container>
-      </section>
-      <PrivateContactBand description={PRIVATE_HOME.consultation} />
+        <HomeLocationsCqc locations={{ heading: "Clinic Locations", body: PRIVATE_HOME.locations, cta: { label: "Clinic Location Information", href: "/private/clinic-locations-interface-clinic-new/" } }} />
+        <HomeStaff staff={STAFF} />
+
+        <section aria-labelledby="private-home-care" className="border-y border-line bg-surface-soft py-16 sm:py-20 lg:py-28">
+          <Container>
+            <Eyebrow>Private patient care</Eyebrow>
+            <h2 id="private-home-care" className="mt-4 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[36px] lg:text-[42px]">Care at Interface Clinic</h2>
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              {HIGHLIGHTS.map((item) => {
+                const sentences = item.text.match(/[^.!?]+[.!?]+(?:\s|$)/g) ?? [item.text];
+                return (
+                  <article key={item.href} className="flex flex-col overflow-hidden rounded-[20px] border border-line bg-white">
+                    <Link href={item.href} tabIndex={-1} aria-hidden="true" className="group relative block aspect-[16/10] overflow-hidden bg-line">
+                      <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                    </Link>
+                    <div className="flex flex-1 flex-col p-6 sm:p-8">
+                      <h3 className="text-[23px] font-bold leading-[1.25] tracking-[-0.015em]">{item.title}</h3>
+                      <p className="mt-4 text-[16px] leading-[1.7]">{sentences.slice(0, 2).join("").trim()}</p>
+                      {sentences.length > 2 && <details className="mt-4 text-[16px] leading-[1.7]"><summary className={`cursor-pointer py-2 text-[14px] font-semibold text-private-burgundy ${PRIVATE_FOCUS}`}>More about our approach</summary><p className="mt-2">{sentences.slice(2).join("").trim()}</p></details>}
+                      <Link href={item.href} className={`group mt-auto inline-flex min-h-11 items-center gap-2 pt-6 text-[15px] font-bold text-private-burgundy underline-offset-4 hover:underline ${PRIVATE_FOCUS}`}>{item.link}<ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-0.5" /></Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </Container>
+        </section>
+
+        <GoogleReviewsWidget />
+        <section aria-labelledby="private-contact-title" className="border-t border-line bg-surface-soft py-16 sm:py-20 lg:py-24">
+          <Container className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-7">
+              <Eyebrow>Get in touch</Eyebrow>
+              <h2 id="private-contact-title" className="mt-4 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[36px] lg:text-[42px]">Book your consultation</h2>
+              <p className="mt-5 max-w-[60ch] text-[17px] leading-[1.7]">{PRIVATE_HOME.consultation}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+              <ButtonLink href="/private/contact-us-new/">Make an Enquiry</ButtonLink>
+              <ButtonLink href="tel:02083957985" variant="secondary">020 8395 7985</ButtonLink>
+            </div>
+          </Container>
+        </section>
+      </div>
     </PrivatePreviewFrame>
   );
 }

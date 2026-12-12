@@ -16,7 +16,7 @@ function initials(name: string) {
 
 function StaffCard({ member }: { member: HomeStaffMember }) {
   return (
-    <li>
+    <li className="min-w-0 [overflow-wrap:anywhere]">
       <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface-soft">
         {member.image ? (
           <Image
@@ -43,7 +43,9 @@ function StaffCard({ member }: { member: HomeStaffMember }) {
   );
 }
 
-export function HomeStaff() {
+export function HomeStaff({ staff = HOME_STAFF }: {
+  staff?: { heading: string; paragraphs: string[]; teamLink: { href: string; label: string }; members: HomeStaffMember[] };
+} = {}) {
   return (
     <section aria-labelledby="home-staff" className="bg-white py-16 sm:py-20 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -52,18 +54,18 @@ export function HomeStaff() {
             id="home-staff"
             className="text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[36px] lg:text-[42px]"
           >
-            {HOME_STAFF.heading}
+            {staff.heading}
           </h2>
           <div className="mt-5 space-y-4 text-[17px] leading-[1.7] text-ink">
-            {HOME_STAFF.paragraphs.map((paragraph) => (
+            {staff.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
           <Link
-            href={HOME_STAFF.teamLink.href}
+            href={staff.teamLink.href}
             className="group mt-8 inline-flex items-center gap-2 text-[15px] font-bold text-nhs-blue underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-nhs-blue"
           >
-            {HOME_STAFF.teamLink.label}
+            {staff.teamLink.label}
             <ArrowRight
               aria-hidden="true"
               className="size-4 transition-transform group-hover:translate-x-0.5"
@@ -73,7 +75,7 @@ export function HomeStaff() {
         </div>
 
         <ul className="grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:col-span-8">
-          {HOME_STAFF.members.map((member) => (
+          {staff.members.map((member) => (
             <StaffCard key={member.name} member={member} />
           ))}
         </ul>

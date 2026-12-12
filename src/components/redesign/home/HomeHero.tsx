@@ -2,7 +2,17 @@ import Image from "next/image";
 import { HOME_CQC, HOME_INTRO, HOME_LOCATIONS } from "@/data/home-content";
 import { ButtonLink, Container, Eyebrow } from "@/components/redesign/ui";
 
-export function HomeHero() {
+interface HomeHeroProps {
+  intro?: { company: string; title: string; lede: string };
+  primaryLink?: { href: string; label: string };
+  image?: { src: string; alt: string };
+}
+
+export function HomeHero({
+  intro = HOME_INTRO,
+  primaryLink = HOME_LOCATIONS.cta,
+  image = { src: "/images/nhs-hero.jpeg", alt: "Interface Clinic Consultation" },
+}: HomeHeroProps = {}) {
   return (
     <section
       aria-labelledby="home-hero-title"
@@ -10,22 +20,22 @@ export function HomeHero() {
     >
       <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 lg:py-20">
         <div className="max-w-[560px]">
-          <Eyebrow>{HOME_INTRO.company}</Eyebrow>
+          <Eyebrow>{intro.company}</Eyebrow>
 
           <h1
             id="home-hero-title"
             className="mt-5 text-[42px] font-bold leading-[1.04] tracking-[-0.025em] text-ink sm:text-[56px] lg:text-[68px]"
           >
-            {HOME_INTRO.title}
+            {intro.title}
           </h1>
 
           <p className="mt-5 max-w-[30ch] text-[18px] leading-[1.55] text-ink sm:text-[20px]">
-            {HOME_INTRO.lede}
+            {intro.lede}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={HOME_LOCATIONS.cta.href}>
-              {HOME_LOCATIONS.cta.label}
+            <ButtonLink href={primaryLink.href}>
+              {primaryLink.label}
             </ButtonLink>
             <ButtonLink href={HOME_CQC.reportHref} variant="secondary" external>
               {HOME_CQC.reportLabel}
@@ -57,8 +67,8 @@ export function HomeHero() {
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-line lg:aspect-[6/5]">
             <Image
-              src="/images/nhs-hero.jpeg"
-              alt="Interface Clinic Consultation"
+              src={image.src}
+              alt={image.alt}
               fill
               preload
               fetchPriority="high"
