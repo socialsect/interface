@@ -65,7 +65,7 @@ const CONTACTS = [
 export default function EpsomStHelierPatientsNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
+      <NhsHeader subBarStyle="refined" activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <ArticleHeader

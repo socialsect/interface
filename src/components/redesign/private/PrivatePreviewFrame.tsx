@@ -12,12 +12,22 @@ export const PRIVATE_LINK = `inline-flex min-h-11 items-center font-semibold tex
 export const PRIVATE_BUTTON = `inline-flex min-h-12 items-center justify-center rounded-full bg-private-burgundy px-6 py-3 text-[16px] font-semibold text-white transition-colors hover:bg-private-maroon active:translate-y-px ${PRIVATE_FOCUS}`;
 export const PRIVATE_HEADING = "text-[28px] font-bold leading-[1.2] tracking-[-0.02em] text-ink sm:text-[34px] lg:text-[38px]";
 export const PRIVATE_BODY = "text-[17px] leading-[1.75] text-ink";
-export const PRIVATE_STYLES = { "--support-accent": "var(--private-burgundy)" } as CSSProperties;
+/** Shared redesign components use the NHS accent tokens; on private pages
+ * those tokens point at the private burgundy, so no NHS blue appears. */
+export const PRIVATE_STYLES = {
+  "--support-accent": "var(--private-burgundy)",
+  "--nhs-blue": "var(--private-burgundy)",
+  "--nhs-dark-blue": "var(--private-dark-maroon)",
+} as CSSProperties;
 
 export function PrivatePreviewFrame({
-  title, description, path, activeTab = "None", subBarVariant, children,
+  title, description, path, activeTab = "None", subBarVariant, crumbs = [], image, children,
 }: {
   title?: string;
+  /** Page photo from the live site, shown beside the title. */
+  image?: { src: string; alt: string };
+  /** Breadcrumbs between Home and this page. */
+  crumbs?: { label: string; href: string }[];
   description?: string;
   path: string;
   activeTab?: "Home" | "Patient Info" | "About us" | "Feedback" | "None";
@@ -27,9 +37,9 @@ export function PrivatePreviewFrame({
   return (
     <div style={PRIVATE_STYLES} className="flex min-h-screen flex-col bg-white text-ink">
       <a href="#private-content" className="sr-only z-[150] bg-white px-5 py-3 font-semibold focus:not-sr-only focus:absolute focus:left-5 focus:top-5">Skip to content</a>
-      <PrivateHeader activeTab={activeTab} showSubBar subBarVariant={subBarVariant} linkOverrides={PRIVATE_PREVIEW_LINKS} />
+      <PrivateHeader subBarStyle="refined" activeTab={activeTab} showSubBar subBarVariant={subBarVariant} linkOverrides={PRIVATE_PREVIEW_LINKS} />
       <main id="private-content" className="flex-1 scroll-mt-4">
-        {title && <ArticleHeader title={title} description={description} label="Private patients" currentPath={path} crumbs={[{ label: "Home", href: "/private-new/" }, { label: title }]} />}
+        {title && <ArticleHeader title={title} description={description} image={image} currentPath={path} crumbs={[{ label: "Home", href: "/private-new/" }, ...crumbs, { label: title }]} />}
         {children}
       </main>
       <PrivateFooter linkOverrides={PRIVATE_PREVIEW_LINKS} />
@@ -56,6 +66,22 @@ export function PrivateContactBand({ description = "For more information, or to 
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
           <Link href="/private/contact-us-new/" className={PRIVATE_BUTTON}>Make an enquiry</Link>
           <a href="tel:02083957985" className={`min-h-12 justify-center text-[16px] ${PRIVATE_LINK}`}>Call 020 8395 7985</a>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/** "Need more information?" band, as on the live private About, Team and
+ * General Information pages (Telephone + Send an Enquiry). */
+export function PrivateNeedMoreInfo() {
+  return (
+    <section aria-labelledby="private-more-info-title" className="border-t border-line bg-surface-soft py-12 sm:py-16">
+      <Container className="flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between sm:gap-12">
+        <h2 id="private-more-info-title" className={PRIVATE_HEADING}>Need more information?</h2>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <a href="tel:02083957985" className={PRIVATE_BUTTON}>Telephone<span className="sr-only">: 020 8395 7985</span></a>
+          <Link href="/private/contact-us-new/" className={`${PRIVATE_BUTTON} border border-private-burgundy bg-white !text-private-burgundy hover:!bg-private-burgundy hover:!text-white`}>Send an Enquiry</Link>
         </div>
       </Container>
     </section>

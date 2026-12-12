@@ -1,4 +1,5 @@
 import { PRIVATE_PREVIEW_LINKS } from "@/data/private-preview-navigation";
+import { PRIVATE_STYLES } from "@/components/redesign/private/PrivatePreviewFrame";
 import { PrivateHeader } from "@/components/private/PrivateHeader";
 import { PrivateFooter } from "@/components/private/PrivateFooter";
 import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
@@ -21,7 +22,8 @@ export const metadata = buildPageMetadata({
 });
 
 const TOC_ITEMS: ArticleTocItem[] = [
-  { id: "general-info", label: "General Information" },
+  { id: "general-patient-information", label: "General Patient Information" },
+  { id: "general-info", label: "General Info" },
   { id: "food-and-drink-restrictions", label: "Food and Drink Restrictions", level: 1 },
   { id: "bathing-and-showering", label: "Bathing and Showering", level: 1 },
   { id: "procedures-on-legs-and-feet", label: "Procedures on Legs and Feet", level: 1 },
@@ -41,12 +43,13 @@ const TOC_ITEMS: ArticleTocItem[] = [
 
 export default function GeneralInformationForPrivatePatientsNewPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-ink">
-      <PrivateHeader linkOverrides={PRIVATE_PREVIEW_LINKS} activeTab="Patient Info" showSubBar subBarVariant="patient-info" />
+    <div style={PRIVATE_STYLES} className="flex min-h-screen flex-col bg-white text-ink">
+      <PrivateHeader subBarStyle="refined" linkOverrides={PRIVATE_PREVIEW_LINKS} activeTab="Patient Info" showSubBar subBarVariant="patient-info" />
 
       <main className="flex-1">
         <ArticleHeader
           title="General Information for Private Patients"
+          image={{ src: "/images/general-patient-hero.jpeg", alt: "Clinician and patient reviewing information together" }}
           currentPath="/private/general-information-for-patients-interface-clinic/"
           crumbs={[
             { label: "Home", href: "/private-new/" },
@@ -55,8 +58,8 @@ export default function GeneralInformationForPrivatePatientsNewPage() {
         />
 
         <ArticleLayout toc={TOC_ITEMS} accent="private">
-          <ArticleSection id="general-info">
-            <h2>General Information</h2>
+          <ArticleSection id="general-patient-information">
+            <h2 id="general-info" className="scroll-mt-8">General Information</h2>
             <p>
               The procedure will be discussed with you at the appointment before any treatment is
               carried out, and you can ask any questions you may have.

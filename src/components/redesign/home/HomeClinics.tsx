@@ -8,8 +8,27 @@ const TRAVEL_ICONS: Record<string, LucideIcon> = {
   Car: Car,
 };
 
-/** The two NHS venues with travel details, placed just above the footer. */
-export function HomeClinics({ linkOverrides }: { linkOverrides?: Readonly<Record<string, string>> } = {}) {
+type ClinicsContent = Omit<typeof HOME_CLINICS, "clinics"> & {
+  clinics: readonly (typeof HOME_CLINICS)["clinics"][number][];
+};
+
+/**
+ * Clinic venues with travel details, placed just above the footer. The NHS
+ * home shows its two venues side by side; with a single venue (private home)
+ * the card sits beside that clinic's map.
+ */
+export function HomeClinics({
+  linkOverrides,
+  content = HOME_CLINICS,
+  mapEmbedUrl,
+}: {
+  linkOverrides?: Readonly<Record<string, string>>;
+  content?: ClinicsContent;
+  /** Map shown next to the card when there is only one clinic. */
+  mapEmbedUrl?: string;
+} = {}) {
+  const HOME_CLINICS = content;
+  const single = content.clinics.length === 1 && mapEmbedUrl;
   return (
     <section
       aria-labelledby="home-clinics"
@@ -95,6 +114,18 @@ export function HomeClinics({ linkOverrides }: { linkOverrides?: Readonly<Record
               </dl>
             </li>
           ))}
+          {single && (
+            <li aria-hidden="true" className="min-h-[320px] overflow-hidden rounded-[20px] border border-line bg-white">
+              <iframe
+                title={`Google Map for ${content.clinics[0].name}`}
+                src={mapEmbedUrl}
+                loading="lazy"
+                tabIndex={-1}
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block h-full min-h-[320px] w-full border-0"
+              />
+            </li>
+          )}
         </ul>
       </Container>
     </section>

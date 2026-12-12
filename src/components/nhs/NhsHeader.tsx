@@ -13,6 +13,7 @@ import {
   SEARCHABLE_SITE_PAGES,
   type MegaMenuGroup,
 } from "@/data/nhs-navigation";
+import { RefinedSubBar } from "@/components/redesign/header/RefinedSubBar";
 
 export type NhsSubBarVariant =
   | "patient-info"
@@ -27,6 +28,8 @@ interface NhsHeaderProps {
   subBarVariant?: NhsSubBarVariant;
   subBarLinkOverrides?: Readonly<Record<string, string>>;
   linkOverrides?: Readonly<Record<string, string>>;
+  /** "refined" uses the redesigned sub-bar buttons (preview pages only). */
+  subBarStyle?: "classic" | "refined";
 }
 
 export function NhsHeader({
@@ -35,6 +38,7 @@ export function NhsHeader({
   subBarVariant = "patient-info",
   subBarLinkOverrides,
   linkOverrides,
+  subBarStyle = "classic",
 }: NhsHeaderProps) {
   const [hoveredMenuId, setHoveredMenuId] = useState<
     MegaMenuGroup["id"] | null
@@ -53,6 +57,13 @@ export function NhsHeader({
   const openMenuId = pinnedMenuId ?? hoveredMenuId;
   const activeMegaMenu =
     NHS_MEGAMENUS.find((m) => m.id === openMenuId) ?? null;
+
+  // The redesigned (-new) pages open the top menus on click only, and keep
+  // them open until clicked again, clicked outside or Escape.
+  const clickOnlyMenus = subBarStyle === "refined";
+  const hoverMenu = (id: typeof hoveredMenuId) => {
+    if (!clickOnlyMenus) setHoveredMenuId(id);
+  };
 
   const closeAllMenus = () => {
     setHoveredMenuId(null);
@@ -147,7 +158,7 @@ export function NhsHeader({
           {/* Desktop Search + Nav */}
           <div
             className="hidden lg:flex items-end h-full"
-            onMouseLeave={() => setHoveredMenuId(null)}
+            onMouseLeave={() => hoverMenu(null)}
           >
             <button
               type="button"
@@ -170,7 +181,7 @@ export function NhsHeader({
                   <Link
                     href={linkOverrides?.["/"] ?? "/"}
                     onClick={closeAllMenus}
-                    onMouseEnter={() => setHoveredMenuId(null)}
+                    onMouseEnter={() => hoverMenu(null)}
                     className={`h-[80px] px-[18px] flex items-center text-[18px] font-medium text-white rounded-t-[10px] transition-colors ${
                       activeTab === "Home" && openMenuId === null
                         ? "bg-[#004B93]"
@@ -190,6 +201,7 @@ export function NhsHeader({
                     <li
                       key={group.id}
                       onMouseEnter={() => {
+                        if (clickOnlyMenus) return;
                         setHoveredMenuId(group.id);
                         if (pinnedMenuId && pinnedMenuId !== group.id) {
                           setPinnedMenuId(null);
@@ -214,6 +226,13 @@ export function NhsHeader({
                         }`}
                       >
                         <span>{group.label}</span>
+                        {clickOnlyMenus && (
+                          <ChevronDown
+                            aria-hidden="true"
+                            className={`size-[18px] shrink-0 opacity-80 transition-transform duration-200 motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`}
+                            strokeWidth={2.25}
+                          />
+                        )}
                       </button>
                     </li>
                   );
@@ -253,10 +272,24 @@ export function NhsHeader({
         </div>
 
         {/* Desktop Megamenu Dropdown Bar (#004B93, min-h 13vh) */}
-        {activeMegaMenu && (
+        {activeMegaMenu && clickOnlyMenus && (
           <div
-            onMouseEnter={() => setHoveredMenuId(activeMegaMenu.id)}
-            onMouseLeave={() => setHoveredMenuId(null)}
+            onClick={closeAllMenus}
+            className="hidden lg:block absolute left-0 right-0 top-full z-50 w-full"
+          >
+            <RefinedSubBar
+              tone="nhs"
+              links={activeMegaMenu.items.map((item) => ({
+                label: item.label,
+                href: linkOverrides?.[item.href] ?? item.href,
+              }))}
+            />
+          </div>
+        )}
+        {activeMegaMenu && !clickOnlyMenus && (
+          <div
+            onMouseEnter={() => hoverMenu(activeMegaMenu.id)}
+            onMouseLeave={() => hoverMenu(null)}
             className="hidden lg:flex absolute left-0 right-0 top-full z-50 w-full min-h-[104px] bg-[#004B93] border-t border-white/10 shadow-lg items-center py-4"
           >
             <div className="w-[95%] max-w-[1520px] mx-auto flex items-stretch justify-center gap-[20px]">
@@ -404,7 +437,23 @@ export function NhsHeader({
       )}
 
       {/* Secondary Sub-Bar (#004B93) */}
-      {showSubBar && subBarVariant !== "none" && (
+      {showSubBar && subBarVariant !== "none" && subBarStyle === "refined" && (
+        <RefinedSubBar
+          tone="nhs"
+          links={(subBarVariant === "policies"
+            ? [...NHS_POLICY_SUBBAR_ROW_1, ...NHS_POLICY_SUBBAR_ROW_2]
+            : subBarVariant === "about-us"
+              ? NHS_ABOUT_SUBBAR_LINKS
+              : subBarVariant === "feedback"
+                ? NHS_FEEDBACK_SUBBAR_LINKS
+                : NHS_SUBBAR_LINKS
+          ).map((item) => ({
+            label: item.label,
+            href: subBarLinkOverrides?.[item.href] ?? linkOverrides?.[item.href] ?? item.href,
+          }))}
+        />
+      )}
+      {showSubBar && subBarVariant !== "none" && subBarStyle === "classic" && (
         <div className="w-full bg-[#004B93] min-h-[80px] flex items-center py-4 lg:py-3">
           {subBarVariant === "policies" ? (
             <div className="w-[95%] max-w-[1520px] mx-auto space-y-3">

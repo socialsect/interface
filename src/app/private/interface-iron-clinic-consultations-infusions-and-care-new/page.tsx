@@ -1,9 +1,11 @@
 import { PRIVATE_PREVIEW_LINKS } from "@/data/private-preview-navigation";
+import { PRIVATE_STYLES } from "@/components/redesign/private/PrivatePreviewFrame";
 import Image from "next/image";
 import Link from "next/link";
 import { PrivateHeader } from "@/components/private/PrivateHeader";
 import { PrivateFooter } from "@/components/private/PrivateFooter";
-import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
+import { ChevronRight } from "lucide-react";
+import { Container } from "@/components/redesign/ui";
 import { type ArticleTocItem } from "@/components/redesign/article/ArticleToc";
 import { ArticleLayout, ArticleSection as Section } from "@/components/redesign/article/ArticleLayout";
 import { JsonLdScript } from "@/components/seo/JsonLd";
@@ -48,7 +50,7 @@ const IRON_TOC: ArticleTocItem[] = [
     label: "What Does the Treatment Involve?",
     level: 0,
   },
-  { id: "iron-services", label: "Iron Services & Pricing", level: 0 },
+  { id: "iron-services", label: "Iron Services", level: 0 },
 ];
 const IRON_SERVICES = [
   {
@@ -73,19 +75,19 @@ const IRON_SERVICES = [
     title: "Consultation & Infusion Treatment",
     price: "£920",
     description:
-      "This is the consultation and iron infusion in one visit. You will meet with one of our specialists to discuss your need for an infusion and review your blood test results, followed by the iron infusion treatment. If you are happy to proceed with the iron infusion and if our doctor is satisfied you have understood the information given and the iron infusion is indicated, the iron infusion can be given at the same appointment. You have the option to pause and reconsider after the consultation, making this a flexible, one-stop, ‘see and treat’ service. The treatment will only proceed if both you and the specialist feel it is appropriate.",
+      "This is the consultation and iron infusion in one visit. You will meet with one of our specialists to discuss your need for an infusion and review your blood test results, followed by the iron infusion treatment. If you are happy to proceed with the iron infusion and if our doctor is satisfied you have understood the information given and the iron infusion is indicated, the iron infusion can be given at the same appointment. You have the option to pause and reconsider after the consultation, making this a flexible, one – stop, ‘see and treat’ service. The treatment will only proceed if both you and the specialist feel it is appropriate.",
   },
   {
     title: "Blood Test",
     price: "£149",
     description:
-      "Our clinic provides blood tests which you can book prior to your consultation with us, helping streamline and expedite your care. We offer specific tests for the infusion, including a full blood count, iron panel (serum iron, transferrin saturation, total iron binding capacity, ferritin), vitamin B12, folate, vitamin D, and thyroid function. Additionally, at very reasonable extra fees, our blood test service offers a comprehensive blood test to assess your overall health if you wish to explore a more complete picture of your well-being.",
+      "Our clinic provides blood tests which you can book prior to your consultation with us, helping streamline and expedite your care. We offer specific tests for the infusion, including a full blood count, iron panel (serum iron, transferrin saturation, total iron binding capacity, ferritin), vitaminB12, folate, vitamin D, and thyroid function. Additionally, at very reasonable extra fees, our blood test service offers a comprehensive blood test to assess your overall health if you wish to explore a more complete picture of your well-being.",
   },
   {
     title: "Nutrition Consultation",
     price: "£120",
     description:
-      "Consult with our qualified nutritionist, either as a follow-up post-infusion or as a standalone service. Our nutritionists provide tailored, iron-specific guidance on maintaining healthy iron levels, along with a holistic approach to enhancing your overall health and well-being and addressing your individual nutritional needs and diet (such as Vegan or Vegetarian).",
+      "Consult with our qualified nutritionist, either as a follow-up post-infusion or as a standalone service. Our nutritionist provide tailored, iron-specific guidance on maintaining healthy iron levels, along with a holistic approach to enhancing your overall health and well-being and addressing your individual nutritonal needs and diet (such as Vegan or Vegetarian).",
   },
 ];
 const IRON_CLINIC_JSON_LD = {
@@ -108,30 +110,75 @@ const IRON_CLINIC_JSON_LD = {
     })),
   },
 };
+const IRON_BREADCRUMB_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/private-new/` },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Interface Iron Clinic",
+      item: `${SITE_URL}/private/interface-iron-clinic-consultations-infusions-and-care/`,
+    },
+  ],
+};
+
 export default function InterfaceIronClinicNewPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-ink">
+    <div style={PRIVATE_STYLES} className="flex min-h-screen flex-col bg-white text-ink">
       <JsonLdScript data={IRON_CLINIC_JSON_LD} />
-      <PrivateHeader linkOverrides={PRIVATE_PREVIEW_LINKS} activeTab="None" showSubBar subBarVariant="services" />
+      <PrivateHeader subBarStyle="refined" linkOverrides={PRIVATE_PREVIEW_LINKS} activeTab="None" showSubBar subBarVariant="services" />
       <main className="flex-1">
-        <ArticleHeader
-          title="Interface Iron Clinic"
-          currentPath="/private/interface-iron-clinic-consultations-infusions-and-care/"
-          crumbs={[
-            { label: "Home", href: "/private-new/" },
-            { label: "Interface Iron Clinic" },
-          ]}
-        />
-        <ArticleLayout toc={IRON_TOC} accent="private">
-          <Section>
-            <p>
+        {/* Full-width photo banner, as on the live page: text over the image on a dark overlay. */}
+        <JsonLdScript data={IRON_BREADCRUMB_JSON_LD} />
+        <section aria-labelledby="iron-title" className="relative isolate overflow-hidden bg-[#2b2b2b] text-white">
+          <Image
+            src="/images/private/iron-hero.png"
+            alt=""
+            fill
+            sizes="100vw"
+            className="-z-10 object-cover object-[70%_center] lg:object-right"
+            preload
+            loading="eager"
+            fetchPriority="high"
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/55 lg:bg-gradient-to-r lg:from-black/75 lg:via-black/45 lg:to-black/5" />
+          <Container className="flex min-h-[420px] flex-col justify-center py-14 sm:min-h-[480px] lg:min-h-[560px] lg:py-20">
+            <nav aria-label="Breadcrumb">
+              <ol className="flex flex-wrap items-center gap-1.5 text-[14px] text-white/80">
+                <li className="flex items-center gap-1.5">
+                  <Link href="/private-new/" className="hover:text-white hover:underline underline-offset-4">Home</Link>
+                  <ChevronRight aria-hidden="true" className="size-3.5 opacity-70" />
+                </li>
+                <li><span aria-current="page" className="text-white">Interface Iron Clinic</span></li>
+              </ol>
+            </nav>
+            <h1 id="iron-title" className="mt-5 max-w-[16ch] text-[38px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[48px] lg:text-[60px]">
+              Interface Iron Clinic
+            </h1>
+            <p className="mt-5 max-w-[46ch] text-[17px] leading-[1.7] text-white/90 sm:text-[18px]">
               Private clinic specialising in the diagnosis and treatment of
               iron deficiency. Services include consultations, blood tests,
               and iron infusions.
             </p>
-            <p><Link href="/private/contact-us-new/">Make an Enquiry</Link></p>
-            <p><a href="#iron-services">Scroll to Services</a></p>
-          </Section>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/private/contact-us-new/"
+                className="inline-flex min-h-12 items-center rounded-full bg-white px-6 text-[15px] font-bold text-private-burgundy transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Make an Enquiry
+              </Link>
+              <a
+                href="#iron-services"
+                className="inline-flex min-h-12 items-center rounded-full px-6 text-[15px] font-bold text-white ring-1 ring-inset ring-white/60 transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Scroll to Services
+              </a>
+            </div>
+          </Container>
+        </section>
+        <ArticleLayout toc={IRON_TOC} accent="private">
           <Section id="why-do-you-need-iron">
             <h2>
               Why Do You Need Iron?
@@ -261,7 +308,7 @@ export default function InterfaceIronClinicNewPage() {
               </li>
               <li>
                 <strong>Total Iron-Binding Capacity (TIBC):</strong> A
-                measure of the blood&rsquo;s ability to bind and transport
+                measure of the blood&apos;s ability to bind and transport
                 iron. This test helps determine if there is too much or too
                 little iron in the blood.
               </li>

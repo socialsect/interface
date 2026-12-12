@@ -10,5 +10,5 @@ export const metadata = buildPageMetadata({
 });
 
 export default function Page() {
-  return <PolicyPreview source={OriginalPolicyPage()} audience="private" slug="psirf-policy" description={originalMetadata.description ?? undefined} />;
+  return <PolicyPreview source={OriginalPolicyPage()} audience="private" slug="psirf-policy" />;
 }

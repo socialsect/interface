@@ -15,6 +15,7 @@ import {
   PRIVATE_SERVICES_SUBBAR_LINKS,
   type PrivateMegaMenuGroup,
 } from "@/data/private-navigation";
+import { RefinedSubBar } from "@/components/redesign/header/RefinedSubBar";
 
 export type PrivateSubBarVariant =
   | "home"
@@ -31,6 +32,8 @@ interface PrivateHeaderProps {
   subBarVariant?: PrivateSubBarVariant;
   subBarLinkOverrides?: Readonly<Record<string, string>>;
   linkOverrides?: Readonly<Record<string, string>>;
+  /** "refined" uses the redesigned sub-bar buttons (preview pages only). */
+  subBarStyle?: "classic" | "refined";
 }
 
 export function PrivateHeader({
@@ -39,6 +42,7 @@ export function PrivateHeader({
   subBarVariant = "home",
   subBarLinkOverrides,
   linkOverrides,
+  subBarStyle = "classic",
 }: PrivateHeaderProps) {
   const [hoveredMenuId, setHoveredMenuId] = useState<
     PrivateMegaMenuGroup["id"] | null
@@ -57,6 +61,13 @@ export function PrivateHeader({
   const openMenuId = pinnedMenuId ?? hoveredMenuId;
   const activeMegaMenu =
     PRIVATE_MEGAMENUS.find((m) => m.id === openMenuId) ?? null;
+
+  // The redesigned (-new) pages open the top menus on click only, and keep
+  // them open until clicked again, clicked outside or Escape.
+  const clickOnlyMenus = subBarStyle === "refined";
+  const hoverMenu = (id: typeof hoveredMenuId) => {
+    if (!clickOnlyMenus) setHoveredMenuId(id);
+  };
 
   const closeAllMenus = () => {
     setHoveredMenuId(null);
@@ -162,7 +173,7 @@ export function PrivateHeader({
           {/* Desktop Search + Nav */}
           <div
             className="hidden lg:flex items-end h-full"
-            onMouseLeave={() => setHoveredMenuId(null)}
+            onMouseLeave={() => hoverMenu(null)}
           >
             <button
               type="button"
@@ -185,7 +196,7 @@ export function PrivateHeader({
                   <Link
                     href={linkOverrides?.["/private/"] ?? "/private/"}
                     onClick={closeAllMenus}
-                    onMouseEnter={() => setHoveredMenuId(null)}
+                    onMouseEnter={() => hoverMenu(null)}
                     className={`h-[74px] px-[18px] flex items-center text-[18px] font-medium text-white rounded-t-[10px] transition-colors ${
                       activeTab === "Home" && openMenuId === null
                         ? "bg-[#550921]"
@@ -205,6 +216,7 @@ export function PrivateHeader({
                     <li
                       key={group.id}
                       onMouseEnter={() => {
+                        if (clickOnlyMenus) return;
                         setHoveredMenuId(group.id);
                         if (pinnedMenuId && pinnedMenuId !== group.id) {
                           setPinnedMenuId(null);
@@ -229,6 +241,13 @@ export function PrivateHeader({
                         }`}
                       >
                         <span>{group.label}</span>
+                        {clickOnlyMenus && (
+                          <ChevronDown
+                            aria-hidden="true"
+                            className={`size-[18px] shrink-0 opacity-80 transition-transform duration-200 motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`}
+                            strokeWidth={2.25}
+                          />
+                        )}
                       </button>
                     </li>
                   );
@@ -268,10 +287,24 @@ export function PrivateHeader({
         </div>
 
         {/* Desktop Megamenu Dropdown Bar (#550921) */}
-        {activeMegaMenu && (
+        {activeMegaMenu && clickOnlyMenus && (
           <div
-            onMouseEnter={() => setHoveredMenuId(activeMegaMenu.id)}
-            onMouseLeave={() => setHoveredMenuId(null)}
+            onClick={closeAllMenus}
+            className="hidden lg:block absolute left-0 right-0 top-full z-50 w-full"
+          >
+            <RefinedSubBar
+              tone="private"
+              links={activeMegaMenu.items.map((item) => ({
+                label: item.label,
+                href: linkOverrides?.[item.href] ?? item.href,
+              }))}
+            />
+          </div>
+        )}
+        {activeMegaMenu && !clickOnlyMenus && (
+          <div
+            onMouseEnter={() => hoverMenu(activeMegaMenu.id)}
+            onMouseLeave={() => hoverMenu(null)}
             className="hidden lg:flex absolute left-0 right-0 top-full z-50 w-full min-h-[104px] bg-[#550921] border-t border-white/10 shadow-lg items-center py-4"
           >
             <div className="w-[95%] max-w-[1520px] mx-auto flex items-stretch justify-center gap-[20px]">
@@ -457,7 +490,19 @@ export function PrivateHeader({
       )}
 
       {/* Secondary Sub-Bar (#550921) */}
-      {showSubBar && subBarVariant !== "none" && (
+      {showSubBar && subBarVariant !== "none" && subBarStyle === "refined" && (
+        <RefinedSubBar
+          tone="private"
+          links={(subBarVariant === "policies"
+            ? [...PRIVATE_POLICY_SUBBAR_ROW_1, ...PRIVATE_POLICY_SUBBAR_ROW_2]
+            : subBarLinks
+          ).map((item) => ({
+            label: item.label,
+            href: subBarLinkOverrides?.[item.href] ?? linkOverrides?.[item.href] ?? item.href,
+          }))}
+        />
+      )}
+      {showSubBar && subBarVariant !== "none" && subBarStyle === "classic" && (
         <div className="w-full bg-[#550921] min-h-[80px] flex items-center py-4 lg:py-3">
           {subBarVariant === "policies" ? (
             <div className="w-[95%] max-w-[1520px] mx-auto space-y-3">

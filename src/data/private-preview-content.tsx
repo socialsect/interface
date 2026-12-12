@@ -29,7 +29,7 @@ export const PRIVATE_TEAM_MEMBERS: TeamMember[] = [
     image: "/images/team/riza-mae.jpg",
     bio: [
       "Riza-Mae is working as a healthcare assistant.",
-      "Riza-Mae graduated from St. George’s, University of London, with a BSc in Clinical Pharmacology and MSc in Genomic Medicine in 2025.",
+      "Riza-Mae graduated from St. George’s,University of London, with a BSc in Clinical Pharmacology And MSc in Genomic Medicine in 2025.",
       "From being an HCA, she enjoys the hands-on exposure of working as a Health Care Assistant and finds the patient interaction rewarding.",
     ],
   },
@@ -39,15 +39,15 @@ export const PRIVATE_TEAM_MEMBERS: TeamMember[] = [
     image: "/images/team/theodora-cantea.jpg",
     bio: [
       "Theodora is a healthcare assistant who is currently studying postgraduate medicine at St George’s.",
-      "She enjoys the interaction with patients and creates a calm and reassuring clinical environment.",
+      "She enjoys the interaction with patients and creats a calm and reassuring clinical environment.",
     ],
   },
   {
-    name: "Jay Kim",
+    name: "Jay kim",
     role: "Healthcare Assistant",
     image: "/images/team/jay-kim.jpg",
     bio: [
-      "Jay Kim is a healthcare assistant and medical administration/Receptionist. He graduated from St George’s with a BSc in clinical pharmacology and has 3 years of NHS care experience from SWLSTG mental health ward. He is eager to learn new skills from the clinics, always happy to help, and provides good care to patients.",
+      "Jay Kim is a healthcare assistant and medical administration/Receptionist. He graduated from St George’s with a BSc in clinical pharmacology and has 3 years of NHS care experience from SWLSTG mental health ward . He is eager to learn new skills from the clinics, always happy to help, and provides good care to patients.",
     ],
   },
   {
@@ -65,16 +65,16 @@ export const PRIVATE_TEAM_MEMBERS: TeamMember[] = [
     image: "/images/team/kajan-kailayanathan.jpg",
     bio: [
       "Kajan is a Medical Administration/Receptionist.",
-      "He graduated with BSc (Hons) Clinical Pharmacology from St. George’s and is now studying for a Masters in Public Health at Imperial College, London.",
-      "He brings a calm, professional presence to the front desk as well as his experience in clinical administration.",
+      "He graduated with BSc(Hons) Clinical Pharmacology from St. George’s and is now studying for a Masters in Public Health at Imperial College, London.",
+      "He brings a calm, professional presence to the front desk aswell as his experience in clinical administration.",
     ],
   },
   {
-    name: "Olivia Lindo",
+    name: "Olivia lindo",
     role: "Medical Administration/Receptionist",
     image: "/images/team/olivia-lindo.jpg",
     bio: [
-      "Olivia is a Medical Administration/Receptionist. She has a BSc in Neuroscience and MSc in Global Health from St George’s. She has a patient and helpful manner, including on the phone, and brings a professional presence to the front desk.",
+      "Olivia is a Medical Administration/Receptionist. She has a BSc in Neuroscience and MSc in Global Health from St George’s. She is has a patient and helpful manner, including on the phone, and brings a professional presence to the front desk.",
     ],
   },
 ];
@@ -167,7 +167,7 @@ export const MOLE_CHECK_FAQS: FaqItem[] = [
     question: "What is mole mapping?",
     answers: [
       "Mole mapping is a taking of photographs of sections of body to show moles on the skin.",
-      "Mole mapping can be a useful aid in monitoring moles, particularly in individuals who have many of them. It is only useful if regular monitoring is being carried out, by an experienced dermatologist, so that these pictures are being used for comparison at later dates.",
+      "Mole mapping can be a useful aid in monitoring moles, particularly in individuals who have many of them. It is only useful if regular monitoring is being carried out, by and experienced dermatologist, hello so that these pictures are being used for comparison at later dates.",
       "For individuals with fewer moles, it is more useful to photograph the individual lesions.",
       "We can arrange mole mapping if needed.",
     ],
@@ -261,12 +261,12 @@ export const PRIVATE_STAFF_LEFT = [
 
 export const PRIVATE_STAFF_RIGHT = [
   { name: "Theodora Cantea", role: "Healthcare Assistant" },
-  { name: "Jay Kim", role: "Healthcare Assistant" },
+  { name: "Jay kim", role: "Healthcare Assistant" },
   {
     name: "Kajan Kailayanathan",
     role: "Medical Administration/Receptionist",
   },
-  { name: "Olivia Lindo", role: "Medical Administration/Receptionist" },
+  { name: "Olivia lindo", role: "Medical Administration/Receptionist" },
 ];
 
 export const PRIVATE_HOME = {
@@ -285,10 +285,10 @@ export const SKIN_CHECK_COPY = {
   "intro": [
     "A full top to toe skin cancer assessment looks not just at coloured moles but also other skin lesions that may possibly be a problem.",
     "The majority of skin cancers arise from skin lesions that are not dark moles and a full skin cancer assessment should be able to highlight these lesions too.",
-    "Our skin cancer assessments are carried out by experienced dermatologists who run skin cancer assessment and skin lesions clinics within the NHS.",
+    "Our skin cancer assessments are carried out by experience dermatologist who run skin cancer assessment and skin lesions clinics within the NHS.",
     "Again, it is important to point out that if you are concerned about a skin lesion which is rapidly changing or becoming symptomatic then please see your GP first.",
     "If generally concerned about your moles or have not had the reassurance you were looking for on a particular lesion then please book an appointment with us.",
-    "It is very often the case that screening for moles and suspicious skin lesions is not offered on the NHS unless there are defined, guideline medical reasons for having regular skin assessments."
+    "It is very often the case that screening for moles and suspicious skin lesions is not offered on the NHS unless there are defined, guidelines medical reasons for having regular skin assessments."
   ],
   "procedure": "It is entirely your choice if you want to show us one skin lesion, particular ones or have a full top to toe skin check. A chaperone is present throughout the skin cancer assessments and consultations."
 };

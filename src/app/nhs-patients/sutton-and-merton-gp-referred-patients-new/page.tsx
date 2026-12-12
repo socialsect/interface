@@ -59,7 +59,7 @@ const LOCATIONS: MapLocation[] = [
   {
     id: "cricket-green",
     name: "Cricket Green Medical Centre",
-    address: "75-79 Miles Road, Mitcham, CR4 3DA",
+    address: "75-79 Miles Road Mitcham CR4 3DA",
     mapEmbedUrl:
       "https://maps.google.com/maps?q=75-79%20Miles%20Rd%2C%20Mitcham%20CR4%203DA%2C%20United%20Kingdom&t=m&z=18&output=embed&iwloc=near",
   },
@@ -68,7 +68,7 @@ const LOCATIONS: MapLocation[] = [
 export default function SuttonAndMertonGpReferredPatientsNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
+      <NhsHeader subBarStyle="refined" activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <ArticleHeader

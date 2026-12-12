@@ -112,14 +112,14 @@ export const HOME_STAFF = {
       role: "Healthcare Assistant",
       image: "/images/team/theodora-cantea.jpg",
     },
-    { name: "Jay Kim", role: "Healthcare Assistant", image: "/images/team/jay-kim.jpg" },
+    { name: "Jay kim", role: "Healthcare Assistant", image: "/images/team/jay-kim.jpg" },
     {
       name: "Kajan Kailayanathan",
       role: "Medical Administration/Receptionist",
       image: "/images/team/kajan-kailayanathan.jpg",
     },
     {
-      name: "Olivia Lindo",
+      name: "Olivia lindo",
       role: "Medical Administration/Receptionist",
       image: "/images/team/olivia-lindo.jpg",
     },

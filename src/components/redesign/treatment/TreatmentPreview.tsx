@@ -18,7 +18,7 @@ export function TreatmentPreview({ treatment }: { treatment: TreatmentDetailData
   const toc = [
     { id: "treatment-overview", label: "Overview" },
     ...treatment.detailSections.map((section, index) => ({ id: sectionId(index), label: section.heading })),
-    { id: "treatment-faqs", label: "Frequently asked questions" },
+    { id: "treatment-faqs", label: "FAQs" },
     { id: "alternative-names", label: "Alternative names" },
   ];
   const related = TREATMENTS_DATA.filter((item) => item.slug !== treatment.slug).slice(0, 3);
@@ -68,8 +68,13 @@ export function TreatmentPreview({ treatment }: { treatment: TreatmentDetailData
             </ArticleSection>
           ))}
           <section id="treatment-faqs" aria-labelledby="treatment-faq-heading" className="scroll-mt-8 border-t border-line pt-10">
-            <h2 id="treatment-faq-heading" className="text-[26px] font-bold leading-[1.25] tracking-[-0.015em] lg:text-[30px]">Frequently asked questions</h2>
-            <p className="mt-4 text-[17px] leading-[1.7] text-ink-muted">Answers to your frequently asked questions.</p>
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 id="treatment-faq-heading" className="text-[26px] font-bold leading-[1.25] tracking-[-0.015em] lg:text-[30px]">FAQs</h2>
+                <p className="mt-4 text-[17px] leading-[1.7] text-ink-muted">Answers to your frequently asked questions…</p>
+              </div>
+              <ButtonLink href="/private/contact-us-new/" className="shrink-0">Contact us</ButtonLink>
+            </div>
             <div className="mt-7 space-y-3">
               {treatment.faqs.map((faq, index) => (
                 <details key={faq.question} open={index === treatment.defaultOpenFaqIndex} className="group overflow-hidden rounded-xl border border-line bg-white open:bg-surface-soft">

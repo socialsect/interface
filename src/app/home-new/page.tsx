@@ -32,7 +32,7 @@ export const metadata = buildPageMetadata({
 export default function HomeNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Home" showSubBar linkOverrides={NHS_PREVIEW_LINKS} />
+      <NhsHeader subBarStyle="refined" activeTab="Home" showSubBar linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <HomeHero primaryLink={{ label: "Clinic Location Information", href: "/nhs-patients/contact-us-new/" }} />

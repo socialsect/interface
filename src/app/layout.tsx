@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat, Poppins } from "next/font/google";
 import { GlobalClinicJsonLd } from "@/components/seo/JsonLd";
+import { SiteVersionSwitch } from "@/components/redesign/SiteVersionSwitch";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -62,6 +63,7 @@ export default function RootLayout({
       >
         <GlobalClinicJsonLd />
         {children}
+        <SiteVersionSwitch />
       </body>
     </html>
   );

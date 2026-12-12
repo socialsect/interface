@@ -49,11 +49,12 @@ const TOC_ITEMS: ArticleTocItem[] = [
 export default function GeneralPatientInformationNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
+      <NhsHeader subBarStyle="refined" activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <ArticleHeader
           title="General Patient Information"
+          image={{ src: "/images/general-patient-hero.jpeg", alt: "Clinician and patient reviewing information together" }}
           currentPath="/nhs-patients/general-patient-information/"
           crumbs={[
             { label: "Home", href: "/home-new/" },
@@ -71,7 +72,7 @@ export default function GeneralPatientInformationNewPage() {
               criteria for treatment within the NHS.
             </p>
             <p className="border-l-2 border-nhs-blue pl-4 font-medium">
-              SWL ICB commissions this service for patients aged over 18 years old.
+              SWL ICB Commisions this service for patients aged over 18 years old.
             </p>
           </ArticleSection>
 

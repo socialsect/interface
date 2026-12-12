@@ -1,18 +1,37 @@
-import Link from "next/link";
 import { Children, cloneElement, isValidElement, type CSSProperties, type ReactElement, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { NhsHeader } from "@/components/nhs/NhsHeader";
 import { NhsFooter } from "@/components/nhs/NhsFooter";
 import { PrivateHeader } from "@/components/private/PrivateHeader";
 import { PrivateFooter } from "@/components/private/PrivateFooter";
 import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
 import { ArticleLayout, ArticleSection } from "@/components/redesign/article/ArticleLayout";
-import { Container } from "@/components/redesign/ui";
 import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import { PRIVATE_PREVIEW_LINKS } from "@/data/private-preview-navigation";
+import { POLICY_LIVE_TEXT } from "@/data/policy-live-text";
+import { PRIVATE_STYLES } from "@/components/redesign/private/PrivatePreviewFrame";
 
 type ContentProps = { children?: ReactNode; className?: string; href?: string };
 type PolicySource = ReactElement<{ title: string; children: ReactNode }>;
+
+/** Corrections that bring a preview back in line with the live page, where
+ * the cloned original differs from it. Originals are never edited. */
+export interface PolicyPatches {
+  /** Substring replacements applied to every text node. */
+  replace?: ReadonlyArray<readonly [string, string]>;
+  /** Whole text nodes (trimmed) replaced exactly, e.g. table headers. */
+  exact?: ReadonlyArray<readonly [string, string]>;
+  /** Sections dropped when their heading starts with one of these. */
+  removeSections?: readonly string[];
+  /** Single elements (headings, paragraphs) dropped when their whole text is one of these. */
+  removeElements?: readonly string[];
+}
+
+function patchText(text: string, patches?: PolicyPatches): string {
+  if (!patches) return text;
+  const exact = patches.exact?.find(([from]) => text.trim() === from);
+  if (exact) return exact[1];
+  return (patches.replace ?? []).reduce((out, [from, to]) => out.split(from).join(to), text);
+}
 
 function textContent(node: ReactNode): string {
   return Children.toArray(node).map((child): string => {
@@ -23,9 +42,11 @@ function textContent(node: ReactNode): string {
 
 /** Reuse the authored policy body, including tables and lists, with preview
  * typography. Original page components and their content are left intact. */
-function stylePolicyContent(node: ReactNode, links: Readonly<Record<string, string>>): ReactNode {
+function stylePolicyContent(node: ReactNode, links: Readonly<Record<string, string>>, patches?: PolicyPatches): ReactNode {
   return Children.map(node, (child) => {
+    if (typeof child === "string") return patchText(child, patches);
     if (!isValidElement<ContentProps>(child) || typeof child.type !== "string") return child;
+    if (patches?.removeElements?.includes(textContent(child))) return null;
     const oldClass = child.props.className ?? "";
     let className = "";
     switch (child.type) {
@@ -53,46 +74,45 @@ function stylePolicyContent(node: ReactNode, links: Readonly<Record<string, stri
       props.role = "region";
       props["aria-label"] = "Policy table, scroll horizontally to read all columns";
     }
-    return cloneElement(child, props, stylePolicyContent(child.props.children, links));
+    return cloneElement(child, props, stylePolicyContent(child.props.children, links, patches));
   });
 }
 
-export function PolicyPreview({ source, audience, slug, description }: {
+export function PolicyPreview({ source, audience, slug }: {
   source: PolicySource;
   audience: "nhs" | "private";
   slug: string;
-  description?: string;
 }) {
+  const patches = POLICY_LIVE_TEXT[`${audience}/${slug}`];
   const isPrivate = audience === "private";
   const prefix = isPrivate ? "/private" : "/nhs-patients";
   const links = isPrivate ? PRIVATE_PREVIEW_LINKS : NHS_PREVIEW_LINKS;
-  const styles = { "--support-accent": isPrivate ? "var(--private-burgundy)" : "var(--nhs-blue)" } as CSSProperties;
-  const sections = Children.toArray(source.props.children).filter(isValidElement<ContentProps>);
-  const toc = sections.map((section, index) => {
+  const styles = (isPrivate ? PRIVATE_STYLES : { "--support-accent": "var(--nhs-blue)" }) as CSSProperties;
+  const headingOf = (section: ReactElement<ContentProps>) => {
     const heading = Children.toArray(section.props.children).find((child) => isValidElement(child) && child.type === "h2");
-    return { id: `policy-section-${index + 1}`, label: heading ? textContent(heading) : "Additional policy information" };
-  });
+    if (!heading || patches?.removeElements?.includes(textContent(heading))) return "";
+    return patchText(textContent(heading), patches);
+  };
+  const sections = Children.toArray(source.props.children)
+    .filter(isValidElement<ContentProps>)
+    .filter((section) => !patches?.removeSections?.some((start) => headingOf(section).startsWith(start)));
+  const ids = sections.map((_, index) => `policy-section-${index + 1}`);
+  // Sections without their own heading stay on the page but out of the list.
+  const toc = sections
+    .map((section, index) => ({ id: ids[index], label: headingOf(section) }))
+    .filter((item) => item.label);
 
   return (
     <div style={styles} className="flex min-h-screen flex-col bg-white text-ink">
       <a href="#policy-content" className="sr-only z-[150] bg-white px-5 py-3 font-semibold focus:not-sr-only focus:absolute focus:left-5 focus:top-5">Skip to content</a>
       {isPrivate
-        ? <PrivateHeader activeTab="None" showSubBar subBarVariant="policies" linkOverrides={links} />
-        : <NhsHeader activeTab="None" showSubBar subBarVariant="policies" linkOverrides={links} />}
+        ? <PrivateHeader subBarStyle="refined" activeTab="None" showSubBar subBarVariant="policies" linkOverrides={links} />
+        : <NhsHeader subBarStyle="refined" activeTab="None" showSubBar subBarVariant="policies" linkOverrides={links} />}
       <main id="policy-content" className="flex-1">
-        <ArticleHeader title={source.props.title} description={description} label={isPrivate ? "Private patients · Policies" : "NHS patients · Policies"} currentPath={`${prefix}/${slug}-new/`} crumbs={[{ label: "Home", href: isPrivate ? "/private-new/" : "/home-new/" }, { label: "Policies", href: `${prefix}/policies-new/` }, { label: source.props.title }]} />
-        <Container className="border-b border-line py-4">
-          <Link href={`${prefix}/policies-new/`} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-[var(--support-accent)] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--support-accent)]"><ArrowLeft aria-hidden="true" className="size-4" />All patient policies</Link>
-        </Container>
+        <ArticleHeader title={patchText(source.props.title, patches)} currentPath={`${prefix}/${slug}-new/`} crumbs={[{ label: "Home", href: isPrivate ? "/private-new/" : "/home-new/" }, { label: "Policies", href: `${prefix}/policies-new/` }, { label: patchText(source.props.title, patches) }]} />
         <ArticleLayout toc={toc} accent={audience}>
-          {sections.map((section, index) => <ArticleSection key={toc[index].id} id={toc[index].id}>{stylePolicyContent(section.props.children, links)}</ArticleSection>)}
+          {sections.map((section, index) => <ArticleSection key={ids[index]} id={ids[index]}>{stylePolicyContent(section.props.children, links, patches)}</ArticleSection>)}
         </ArticleLayout>
-        <section className="border-t border-line bg-surface-soft py-10 sm:py-14">
-          <Container className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div><h2 className="text-[24px] font-bold leading-tight">Questions about this policy?</h2><p className="mt-3 text-[16px] leading-[1.7] text-ink-muted">Contact the clinic if you need further information.</p></div>
-            <Link href={`${prefix}/contact-us-new/`} className="inline-flex min-h-12 w-fit items-center gap-3 rounded-full bg-[var(--support-accent)] px-6 py-3 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--support-accent)]">Contact us<ArrowRight aria-hidden="true" className="size-4" /></Link>
-          </Container>
-        </section>
       </main>
       {isPrivate ? <PrivateFooter linkOverrides={links} /> : <NhsFooter linkOverrides={links} />}
     </div>
