@@ -3,7 +3,7 @@ import { ArrowRight, FileText } from "lucide-react";
 import { HOME_NHS_SERVICES } from "@/data/home-content";
 import { Container, IconTile } from "@/components/redesign/ui";
 
-export function HomeNhsServices() {
+export function HomeNhsServices({ linkOverrides }: { linkOverrides?: Readonly<Record<string, string>> } = {}) {
   return (
     <section aria-labelledby="home-nhs-services" className="bg-white py-16 sm:py-20 lg:py-28">
       <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
@@ -27,7 +27,7 @@ export function HomeNhsServices() {
             {HOME_NHS_SERVICES.links.map((link) => (
               <li key={link.href} className="border-b border-line">
                 <Link
-                  href={link.href}
+                  href={linkOverrides?.[link.href] ?? link.href}
                   className="group flex items-center justify-between gap-6 py-6 text-[18px] font-bold leading-snug text-ink transition-colors hover:text-nhs-blue focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-nhs-blue sm:text-[20px]"
                 >
                   <span>{link.label}</span>

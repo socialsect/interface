@@ -1,3 +1,4 @@
+import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import { NhsHeader } from "@/components/nhs/NhsHeader";
 import { NhsFooter } from "@/components/nhs/NhsFooter";
 import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
@@ -48,14 +49,14 @@ const TOC_ITEMS: ArticleTocItem[] = [
 export default function GeneralPatientInformationNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" />
+      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <ArticleHeader
           title="General Patient Information"
           currentPath="/nhs-patients/general-patient-information/"
           crumbs={[
-            { label: "Home", href: "/" },
+            { label: "Home", href: "/home-new/" },
             { label: "General Information for Patients" },
           ]}
         />
@@ -156,7 +157,7 @@ export default function GeneralPatientInformationNewPage() {
         </ArticleLayout>
       </main>
 
-      <NhsFooter />
+      <NhsFooter linkOverrides={NHS_PREVIEW_LINKS} />
     </div>
   );
 }

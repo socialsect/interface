@@ -1,3 +1,4 @@
+import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import { NhsHeader } from "@/components/nhs/NhsHeader";
 import { NhsFooter } from "@/components/nhs/NhsFooter";
 import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
@@ -67,14 +68,14 @@ const LOCATIONS: MapLocation[] = [
 export default function SuttonAndMertonGpReferredPatientsNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" />
+      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <ArticleHeader
           title="Information for Sutton and Merton GP-Referred Patients"
           currentPath="/nhs-patients/sutton-and-merton-gp-referred-patients/"
           crumbs={[
-            { label: "Home", href: "/" },
+            { label: "Home", href: "/home-new/" },
             { label: "Sutton & Merton GP Referred Patients" },
           ]}
         />
@@ -225,7 +226,7 @@ export default function SuttonAndMertonGpReferredPatientsNewPage() {
         </section>
       </main>
 
-      <NhsFooter />
+      <NhsFooter linkOverrides={NHS_PREVIEW_LINKS} />
     </div>
   );
 }

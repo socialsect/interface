@@ -132,7 +132,7 @@ export function PrivateHeader({
         <p className="text-[14px] font-semibold text-white leading-[1.5] text-center">
           NHS patients, please{" "}
           <Link
-            href="/"
+            href={linkOverrides?.["/"] ?? "/"}
             aria-label="Go to NHS patient section"
             className="underline text-white hover:opacity-90 transition-opacity"
           >
@@ -444,7 +444,7 @@ export function PrivateHeader({
                 <span>020 8395 7985</span>
               </a>
               <Link
-                href="/"
+                href={linkOverrides?.["/"] ?? "/"}
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex items-center gap-1.5 text-[15px] font-medium text-white/90 hover:text-white underline underline-offset-4"
               >

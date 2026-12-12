@@ -29,7 +29,7 @@ export function ArticleLayout({
         </div>
         <article
           id={ARTICLE_ID}
-          className="space-y-10 lg:col-span-8 lg:col-start-5 lg:max-w-[720px]"
+          className="min-w-0 space-y-10 lg:col-span-8 lg:col-start-5 lg:max-w-[720px]"
         >
           {children}
         </article>
@@ -43,7 +43,7 @@ export function ArticleSection({ id, children }: { id?: string; children: ReactN
   return (
     <section
       id={id}
-      className="rd-prose scroll-mt-8 border-t border-line pt-10 first:border-t-0 first:pt-0"
+      className="rd-prose [overflow-wrap:anywhere] scroll-mt-8 border-t border-line pt-10 first:border-t-0 first:pt-0"
     >
       {children}
     </section>

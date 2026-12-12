@@ -10,7 +10,7 @@ export function PrivateFooter({ linkOverrides }: { linkOverrides?: Readonly<Reco
         <p className="text-[14px] font-semibold text-white leading-[1.5] text-center">
           NHS patients, please{" "}
           <Link
-            href="/"
+            href={linkOverrides?.["/"] ?? "/"}
             className="underline text-white hover:opacity-90 transition-opacity"
           >
             click here.

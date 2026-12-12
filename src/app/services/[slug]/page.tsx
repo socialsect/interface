@@ -1,14 +1,16 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { TreatmentPreview } from "@/components/redesign/treatment/TreatmentPreview";
 import { TreatmentDetailView } from "@/components/private/TreatmentDetailView";
 import { getTreatmentBySlug, TREATMENTS_DATA } from "@/data/treatments";
 import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return TREATMENTS_DATA.map((treatment) => ({
-    slug: treatment.slug,
-  }));
+  return TREATMENTS_DATA.flatMap((treatment) => [
+    { slug: treatment.slug },
+    { slug: `${treatment.slug}-new` },
+  ]);
 }
 
 export async function generateMetadata({
@@ -17,18 +19,20 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const treatment = getTreatmentBySlug(slug);
+  const preview = slug.endsWith("-new");
+  const treatment = getTreatmentBySlug(preview ? slug.slice(0, -4) : slug);
   if (!treatment) {
     return {
       title: "Treatment Not Found | Interface Clinic",
     };
   }
   return buildPageMetadata({
-    path: `/services/${treatment.slug}/`,
+    path: `/services/${slug}/`,
     title: treatment.metaTitle,
     description: treatment.metaDescription,
     ogImage: treatment.image,
     ogType: "article",
+    noIndex: preview,
   });
 }
 
@@ -38,11 +42,12 @@ async function TreatmentServiceContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const treatment = getTreatmentBySlug(slug);
+  const preview = slug.endsWith("-new");
+  const treatment = getTreatmentBySlug(preview ? slug.slice(0, -4) : slug);
   if (!treatment) {
     notFound();
   }
-  return <TreatmentDetailView treatment={treatment} />;
+  return preview ? <TreatmentPreview treatment={treatment} /> : <TreatmentDetailView treatment={treatment} />;
 }
 
 export default function TreatmentServicePage({

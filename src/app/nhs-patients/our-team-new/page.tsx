@@ -1,3 +1,4 @@
+import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import Image from "next/image";
 import { NhsHeader } from "@/components/nhs/NhsHeader";
 import { NhsFooter } from "@/components/nhs/NhsFooter";
@@ -169,7 +170,7 @@ function Portrait({ member, sizes, eager }: { member: TeamMember; sizes: string;
 export default function OurTeamNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="About us" showSubBar subBarVariant="about-us" />
+      <NhsHeader activeTab="About us" showSubBar subBarVariant="about-us" linkOverrides={NHS_PREVIEW_LINKS} />
       <JsonLdScript data={teamJsonLd} />
 
       <main className="flex-1">
@@ -177,8 +178,8 @@ export default function OurTeamNewPage() {
           title="Our NHS Clinical Team"
           currentPath="/nhs-patients/our-team/"
           crumbs={[
-            { label: "Home", href: "/" },
-            { label: "About Us", href: "/nhs-patients/about-us/" },
+            { label: "Home", href: "/home-new/" },
+            { label: "About Us", href: "/nhs-patients/about-us-new/" },
             { label: "Our Team" },
           ]}
         />
@@ -257,7 +258,7 @@ export default function OurTeamNewPage() {
         </Container>
       </main>
 
-      <NhsFooter />
+      <NhsFooter linkOverrides={NHS_PREVIEW_LINKS} />
     </div>
   );
 }

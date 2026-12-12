@@ -1,3 +1,4 @@
+import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import Image from "next/image";
 import { NhsHeader } from "@/components/nhs/NhsHeader";
 import { NhsFooter } from "@/components/nhs/NhsFooter";
@@ -24,13 +25,13 @@ export const metadata = buildPageMetadata({
 export default function AboutUsNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="About us" showSubBar subBarVariant="about-us" />
+      <NhsHeader activeTab="About us" showSubBar subBarVariant="about-us" linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <ArticleHeader
           title="About Interface Clinic NHS Services"
           currentPath="/nhs-patients/about-us/"
-          crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+          crumbs={[{ label: "Home", href: "/home-new/" }, { label: "About Us" }]}
         />
 
         <Container className="grid gap-12 py-12 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
@@ -42,7 +43,7 @@ export default function AboutUsNewPage() {
               <p className="mt-3 text-[17px] leading-[1.7] text-ink lg:text-[18px]">
                 Read a little about our history and clinic locations.
               </p>
-              <ButtonLink href="/nhs-patients/our-team/" className="mt-6">
+              <ButtonLink href="/nhs-patients/our-team-new/" className="mt-6">
                 Meet our team!
               </ButtonLink>
               <Image
@@ -95,7 +96,7 @@ export default function AboutUsNewPage() {
         </Container>
       </main>
 
-      <NhsFooter />
+      <NhsFooter linkOverrides={NHS_PREVIEW_LINKS} />
     </div>
   );
 }

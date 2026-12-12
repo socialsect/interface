@@ -1,3 +1,5 @@
+import { HOME_LOCATIONS, HOME_STAFF } from "@/data/home-content";
+import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import { NhsHeader } from "@/components/nhs/NhsHeader";
 import { NhsFooter } from "@/components/nhs/NhsFooter";
 import { GoogleReviewsWidget } from "@/components/nhs/GoogleReviewsWidget";
@@ -30,19 +32,19 @@ export const metadata = buildPageMetadata({
 export default function HomeNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Home" showSubBar />
+      <NhsHeader activeTab="Home" showSubBar linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
-        <HomeHero />
+        <HomeHero primaryLink={{ label: "Clinic Location Information", href: "/nhs-patients/contact-us-new/" }} />
         <HomeFacts />
-        <HomeNhsServices />
-        <HomeLocationsCqc />
-        <HomeStaff />
+        <HomeNhsServices linkOverrides={NHS_PREVIEW_LINKS} />
+        <HomeLocationsCqc locations={{ ...HOME_LOCATIONS, cta: { ...HOME_LOCATIONS.cta, href: "/nhs-patients/contact-us-new/" } }} />
+        <HomeStaff staff={{ ...HOME_STAFF, teamLink: { ...HOME_STAFF.teamLink, href: "/nhs-patients/our-team-new/" } }} />
         <GoogleReviewsWidget />
-        <HomeClinics />
+        <HomeClinics linkOverrides={NHS_PREVIEW_LINKS} />
       </main>
 
-      <NhsFooter />
+      <NhsFooter linkOverrides={NHS_PREVIEW_LINKS} />
     </div>
   );
 }

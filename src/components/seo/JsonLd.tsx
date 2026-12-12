@@ -112,14 +112,16 @@ export function buildTreatmentJsonLd({
   description,
   image,
   faqs,
+  preview = false,
 }: {
   slug: string;
   name: string;
   description: string;
   image: string;
   faqs: { question: string; answers: string[] }[];
+  preview?: boolean;
 }) {
-  const url = `${SITE_URL}/services/${slug}/`;
+  const url = `${SITE_URL}/services/${slug}${preview ? "-new" : ""}/`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -143,19 +145,19 @@ export function buildTreatmentJsonLd({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: `${SITE_URL}/`,
+            item: `${SITE_URL}${preview ? "/private-new/" : "/"}`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Private Care",
-            item: `${SITE_URL}/private/`,
+            item: `${SITE_URL}${preview ? "/private-new/" : "/private/"}`,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: "Minor Surgery & Treatments",
-            item: `${SITE_URL}/private/minor-surgery-and-treatments-interface-clinic/`,
+            item: `${SITE_URL}/private/minor-surgery-and-treatments-interface-clinic${preview ? "-new" : ""}/`,
           },
           {
             "@type": "ListItem",

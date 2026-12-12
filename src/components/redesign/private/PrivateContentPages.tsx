@@ -1,3 +1,4 @@
+import { PRIVATE_PREVIEW_LINKS } from "@/data/private-preview-navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Bus, Car, Check, ChevronDown, MapPin, TrainFront } from "lucide-react";
@@ -185,7 +186,7 @@ export function PrivateTreatmentsPreview() {
         </div>
         <section aria-label="Treatments available" className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {TREATMENT_CARDS.map((treatment) => (
-            <Link key={treatment.href} href={treatment.href} className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-[border-color,transform] hover:-translate-y-0.5 hover:border-private-burgundy motion-reduce:transform-none ${PRIVATE_FOCUS}`}>
+            <Link key={treatment.href} href={PRIVATE_PREVIEW_LINKS[treatment.href] ?? treatment.href} className={`group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-[border-color,transform] hover:-translate-y-0.5 hover:border-private-burgundy motion-reduce:transform-none ${PRIVATE_FOCUS}`}>
               <div className="relative aspect-[4/3] overflow-hidden bg-surface-soft"><Image src={treatment.image} alt={treatment.title} fill sizes="(min-width: 1280px) 390px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transform-none" /></div>
               <div className="flex flex-1 flex-col p-6">
                 <h2 className="mb-5 text-[22px] font-bold leading-[1.3]">{treatment.title}</h2>

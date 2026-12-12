@@ -9,7 +9,7 @@ const TRAVEL_ICONS: Record<string, LucideIcon> = {
 };
 
 /** The two NHS venues with travel details, placed just above the footer. */
-export function HomeClinics() {
+export function HomeClinics({ linkOverrides }: { linkOverrides?: Readonly<Record<string, string>> } = {}) {
   return (
     <section
       aria-labelledby="home-clinics"
@@ -28,7 +28,7 @@ export function HomeClinics() {
           </div>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={CLINIC_PHONE.href}>{CLINIC_PHONE.label}</ButtonLink>
-            <ButtonLink href={HOME_CLINICS.moreLink.href} variant="secondary">
+            <ButtonLink href={linkOverrides?.[HOME_CLINICS.moreLink.href] ?? HOME_CLINICS.moreLink.href} variant="secondary">
               {HOME_CLINICS.moreLink.label}
             </ButtonLink>
           </div>

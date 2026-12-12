@@ -1,3 +1,4 @@
+import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import { NhsHeader } from "@/components/nhs/NhsHeader";
 import { NhsFooter } from "@/components/nhs/NhsFooter";
 import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
@@ -64,14 +65,14 @@ const CONTACTS = [
 export default function EpsomStHelierPatientsNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" />
+      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <ArticleHeader
           title="Information for Epsom and St Helier NHS Patients"
           currentPath="/nhs-patients/epsom-st-helier-patients/"
           crumbs={[
-            { label: "Home", href: "/" },
+            { label: "Home", href: "/home-new/" },
             { label: "Epsom & St Helier Referred Patients" },
           ]}
         />
@@ -208,7 +209,7 @@ export default function EpsomStHelierPatientsNewPage() {
         </section>
       </main>
 
-      <NhsFooter />
+      <NhsFooter linkOverrides={NHS_PREVIEW_LINKS} />
     </div>
   );
 }

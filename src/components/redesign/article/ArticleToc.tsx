@@ -164,7 +164,7 @@ export function ArticleToc({
         </nav>
       </details>
 
-      <nav aria-label={label} className="hidden lg:sticky lg:top-10 lg:block">
+      <nav aria-label={label} className="hidden max-h-[calc(100dvh-5rem)] overflow-y-auto pr-2 lg:sticky lg:top-10 lg:block">
         <p className="mb-5 text-[14px] font-bold uppercase tracking-[0.12em] text-ink">
           {label}
         </p>

@@ -1,3 +1,4 @@
+import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import { Bus, Car, MapPin, TrainFront, type LucideIcon } from "lucide-react";
 import { NhsHeader } from "@/components/nhs/NhsHeader";
 import { NhsFooter } from "@/components/nhs/NhsFooter";
@@ -82,13 +83,13 @@ const CLINICS: Clinic[] = [
 export default function ClinicLocationsNewPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-ink">
-      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" />
+      <NhsHeader activeTab="Patient Info" showSubBar subBarVariant="patient-info" linkOverrides={NHS_PREVIEW_LINKS} />
 
       <main className="flex-1">
         <ArticleHeader
           title="Interface Clinic NHS Locations"
           currentPath="/nhs-patients/clinic-locations/"
-          crumbs={[{ label: "Home", href: "/" }, { label: "Clinic Locations" }]}
+          crumbs={[{ label: "Home", href: "/home-new/" }, { label: "Clinic Locations" }]}
         />
 
         <Container className="py-10 sm:py-14 lg:py-16">
@@ -193,7 +194,7 @@ export default function ClinicLocationsNewPage() {
         </Container>
       </main>
 
-      <NhsFooter />
+      <NhsFooter linkOverrides={NHS_PREVIEW_LINKS} />
     </div>
   );
 }

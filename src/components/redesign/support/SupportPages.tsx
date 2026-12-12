@@ -9,6 +9,7 @@ import { GoogleReviewsWidget } from "@/components/nhs/GoogleReviewsWidget";
 import { ArticleHeader } from "@/components/redesign/article/ArticleHeader";
 import { Container } from "@/components/redesign/ui";
 import { DemoEnquiryForm } from "./DemoEnquiryForm";
+import { NHS_PREVIEW_LINKS } from "@/data/nhs-preview-navigation";
 import { PRIVATE_PREVIEW_LINKS } from "@/data/private-preview-navigation";
 
 export type Audience = "nhs" | "private";
@@ -53,7 +54,7 @@ function Frame({ audience, kind, children }: { audience: Audience; kind: Support
       {isPrivate ? (
         <PrivateHeader activeTab={activeTab} showSubBar subBarVariant={subBarVariant} subBarLinkOverrides={subBarLinkOverrides} linkOverrides={PRIVATE_PREVIEW_LINKS} />
       ) : (
-        <NhsHeader activeTab={activeTab} showSubBar subBarVariant={subBarVariant} subBarLinkOverrides={subBarLinkOverrides} />
+        <NhsHeader linkOverrides={NHS_PREVIEW_LINKS} activeTab={activeTab} showSubBar subBarVariant={subBarVariant} subBarLinkOverrides={subBarLinkOverrides} />
       )}
       <main id="support-content" className="flex-1 scroll-mt-4">
         <ArticleHeader
@@ -61,7 +62,7 @@ function Frame({ audience, kind, children }: { audience: Audience; kind: Support
           description={page.description}
           label={isPrivate ? "Private patients" : "NHS patients"}
           currentPath={supportPath(audience, kind, false)}
-          crumbs={[{ label: "Home", href: isPrivate ? "/private-new/" : "/" }, { label: page.label }]}
+          crumbs={[{ label: "Home", href: isPrivate ? "/private-new/" : "/home-new/" }, { label: page.label }]}
         />
         <div className="border-b border-line bg-white">
           <Container>
@@ -76,7 +77,7 @@ function Frame({ audience, kind, children }: { audience: Audience; kind: Support
         </div>
         {children}
       </main>
-      {isPrivate ? <PrivateFooter linkOverrides={PRIVATE_PREVIEW_LINKS} /> : <NhsFooter />}
+      {isPrivate ? <PrivateFooter linkOverrides={PRIVATE_PREVIEW_LINKS} /> : <NhsFooter linkOverrides={NHS_PREVIEW_LINKS} />}
     </div>
   );
 }
@@ -148,7 +149,7 @@ function ReviewsContent({ audience }: { audience: Audience }) {
       </section>
       <section aria-label="Formal complaints" className="mt-10 flex flex-col gap-4 rounded-2xl bg-surface-soft p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10 sm:p-8">
         <p className="max-w-[64ch] text-[16px] leading-[1.7] text-ink">If you would like to make a formal complaint, please read the instructions in our complaints policy.</p>
-        <Link href={`${prefix}/complaints-policy/`} className={`shrink-0 text-[16px] ${TEXT_LINK}`}>Read complaints policy</Link>
+        <Link href={`${prefix}/complaints-policy-new/`} className={`shrink-0 text-[16px] ${TEXT_LINK}`}>Read complaints policy</Link>
       </section>
     </Container>
   );
@@ -174,7 +175,7 @@ function ComplaintsContent({ audience }: { audience: Audience }) {
         <FileText aria-hidden="true" className="mb-6 size-6 text-[var(--support-accent)]" />
         <h2 id="complaints-policy-heading" className="text-[24px] font-bold leading-tight">Our complaints policy</h2>
         <p className="mt-4 text-[16px] leading-[1.75] text-ink-muted">Our full complaints policy and procedure is available below.</p>
-        <Link href={`${prefix}/complaints-policy/`} className={`mt-6 w-full sm:w-auto ${ACTION}`}>Read complaints policy</Link>
+        <Link href={`${prefix}/complaints-policy-new/`} className={`mt-6 w-full sm:w-auto ${ACTION}`}>Read complaints policy</Link>
       </aside>
     </Container>
   );
@@ -195,7 +196,7 @@ function PoliciesContent({ audience }: { audience: Audience }) {
     <Container className="py-10 sm:py-14 lg:py-16">
       <section aria-label="Patient policies" className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {POLICIES.map((policy) => (
-          <Link key={policy.slug} href={`${prefix}/${policy.slug}/`} className={`group flex flex-col rounded-2xl border border-line bg-white p-6 transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--support-accent)] hover:bg-surface-soft motion-reduce:transform-none sm:p-8 ${FOCUS}`}>
+          <Link key={policy.slug} href={`${prefix}/${policy.slug}-new/`} className={`group flex flex-col rounded-2xl border border-line bg-white p-6 transition-[border-color,transform,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--support-accent)] hover:bg-surface-soft motion-reduce:transform-none sm:p-8 ${FOCUS}`}>
             <FileText aria-hidden="true" className="mb-7 size-6 text-[var(--support-accent)]" />
             <h2 className="text-[22px] font-bold leading-[1.3] tracking-[-0.01em] text-ink">{policy.title}</h2>
             <p className="mt-3 mb-6 text-[16px] leading-[1.75] text-ink-muted">{policy.description}</p>

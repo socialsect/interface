@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { NHS_FOOTER_COLUMNS } from "@/data/nhs-navigation";
 
-export function NhsFooter() {
+export function NhsFooter({ linkOverrides }: { linkOverrides?: Readonly<Record<string, string>> } = {}) {
   return (
     <footer className="w-full mt-auto">
       {/* Bottom Utility Strip (44px, #005EB8) */}
@@ -9,7 +9,7 @@ export function NhsFooter() {
         <p className="text-[14px] font-semibold text-white leading-[1.5] text-center">
           Private patients, please{" "}
           <Link
-            href="/private/"
+            href={linkOverrides?.["/private/"] ?? "/private/"}
             className="underline text-white hover:opacity-90 transition-opacity"
           >
             click here.
@@ -31,7 +31,7 @@ export function NhsFooter() {
                   <li key={link.label + link.href}>
                     {link.external ? (
                       <a
-                        href={link.href}
+                        href={linkOverrides?.[link.href] ?? link.href}
                         target={
                           link.href.startsWith("http") ? "_blank" : undefined
                         }
@@ -46,7 +46,7 @@ export function NhsFooter() {
                       </a>
                     ) : (
                       <Link
-                        href={link.href}
+                        href={linkOverrides?.[link.href] ?? link.href}
                         className="text-[14px] font-normal leading-[1.5] text-black hover:text-[#1D1D1D] hover:underline transition-colors"
                       >
                         {link.label}
@@ -62,7 +62,7 @@ export function NhsFooter() {
         {/* Middle Brand Logo, CQC Badge & Social Icons Row */}
         <div className="w-[92%] max-w-[1360px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 py-4">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6">
-            <Link href="/" aria-label="Interface Specialist Care Home">
+            <Link href={linkOverrides?.["/"] ?? "/"} aria-label="Interface Specialist Care Home">
               <img
                 src="/images/footer-logo.png"
                 alt="Interface Specialist Care"
