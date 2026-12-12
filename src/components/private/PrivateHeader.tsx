@@ -29,12 +29,14 @@ interface PrivateHeaderProps {
   activeTab?: "Home" | "Patient Info" | "About us" | "Feedback" | "None";
   showSubBar?: boolean;
   subBarVariant?: PrivateSubBarVariant;
+  subBarLinkOverrides?: Readonly<Record<string, string>>;
 }
 
 export function PrivateHeader({
   activeTab = "None",
   showSubBar = true,
   subBarVariant = "home",
+  subBarLinkOverrides,
 }: PrivateHeaderProps) {
   const [hoveredMenuId, setHoveredMenuId] = useState<
     PrivateMegaMenuGroup["id"] | null
@@ -461,7 +463,7 @@ export function PrivateHeader({
                 {PRIVATE_POLICY_SUBBAR_ROW_1.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={subBarLinkOverrides?.[item.href] ?? item.href}
                     className="w-full min-h-[48px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[15px] lg:text-[16px] font-semibold leading-[1.2] px-[20px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                   >
                     {item.label}
@@ -472,7 +474,7 @@ export function PrivateHeader({
                 {PRIVATE_POLICY_SUBBAR_ROW_2.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={subBarLinkOverrides?.[item.href] ?? item.href}
                     className="w-full min-h-[48px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[15px] lg:text-[16px] font-semibold leading-[1.2] px-[20px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                   >
                     {item.label}
@@ -491,7 +493,7 @@ export function PrivateHeader({
               {subBarLinks.map((item) => (
                 <Link
                   key={item.href + item.label}
-                  href={item.href}
+                  href={subBarLinkOverrides?.[item.href] ?? item.href}
                   className="w-full lg:w-[23.5%] min-h-[56px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[14.5px] lg:text-[16px] font-semibold leading-[1.2] px-[16px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                 >
                   {item.label}

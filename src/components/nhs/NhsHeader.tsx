@@ -25,12 +25,14 @@ interface NhsHeaderProps {
   activeTab?: "Home" | "Patient Info" | "About us" | "Feedback" | "None";
   showSubBar?: boolean;
   subBarVariant?: NhsSubBarVariant;
+  subBarLinkOverrides?: Readonly<Record<string, string>>;
 }
 
 export function NhsHeader({
   activeTab = "Home",
   showSubBar = true,
   subBarVariant = "patient-info",
+  subBarLinkOverrides,
 }: NhsHeaderProps) {
   const [hoveredMenuId, setHoveredMenuId] = useState<
     MegaMenuGroup["id"] | null
@@ -408,7 +410,7 @@ export function NhsHeader({
                 {NHS_POLICY_SUBBAR_ROW_1.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={subBarLinkOverrides?.[item.href] ?? item.href}
                     className="w-full min-h-[48px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[15px] lg:text-[16px] font-semibold leading-[1.2] px-[20px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                   >
                     {item.label}
@@ -419,7 +421,7 @@ export function NhsHeader({
                 {NHS_POLICY_SUBBAR_ROW_2.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={subBarLinkOverrides?.[item.href] ?? item.href}
                     className="w-full min-h-[48px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[15px] lg:text-[16px] font-semibold leading-[1.2] px-[20px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                   >
                     {item.label}
@@ -437,7 +439,7 @@ export function NhsHeader({
               ).map((item) => (
                 <Link
                   key={item.href + item.label}
-                  href={item.href}
+                  href={subBarLinkOverrides?.[item.href] ?? item.href}
                   className="w-full lg:w-[23.5%] min-h-[56px] bg-[#EEEEEE] text-black hover:text-[#707070] text-[15px] lg:text-[16px] font-semibold leading-[1.2] px-[20px] lg:px-[24px] py-[12px] rounded-[5px] shadow-[0_0_10px_0_rgba(0,0,0,0.5)] flex items-center justify-start text-left transition-colors"
                 >
                   {item.label}

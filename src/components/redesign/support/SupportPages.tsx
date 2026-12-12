@@ -42,11 +42,19 @@ function Frame({ audience, kind, children }: { audience: Audience; kind: Support
     "--support-hover": isPrivate ? "var(--private-dark-maroon)" : "var(--nhs-dark-blue)",
   } as CSSProperties;
   const activeTab = kind === "contact" ? (isPrivate ? "Patient Info" : "About us") : kind === "policies" ? "None" : "Feedback";
+  const subBarVariant = kind === "policies" ? "policies" : kind === "contact" ? (isPrivate ? "patient-info" : "about-us") : "feedback";
+  const subBarLinkOverrides = Object.fromEntries(
+    (Object.keys(PAGES) as SupportKind[]).map((key) => [supportPath(audience, key, false), supportPath(audience, key)]),
+  );
 
   return (
     <div style={styles} className="flex min-h-screen flex-col bg-white text-ink">
       <a href="#support-content" className="sr-only z-[150] bg-white px-5 py-3 text-[16px] font-semibold focus:not-sr-only focus:absolute focus:left-5 focus:top-5">Skip to content</a>
-      {isPrivate ? <PrivateHeader activeTab={activeTab} showSubBar={false} /> : <NhsHeader activeTab={activeTab} showSubBar={false} />}
+      {isPrivate ? (
+        <PrivateHeader activeTab={activeTab} showSubBar subBarVariant={subBarVariant} subBarLinkOverrides={subBarLinkOverrides} />
+      ) : (
+        <NhsHeader activeTab={activeTab} showSubBar subBarVariant={subBarVariant} subBarLinkOverrides={subBarLinkOverrides} />
+      )}
       <main id="support-content" className="flex-1 scroll-mt-4">
         <ArticleHeader
           title={page.title}
